@@ -529,10 +529,15 @@ window.DeployVet = { call, esc, friendly , attrib };
     const afterPay = product === "deployvet_fix_for_you"
       ? " After you pay, a short form asks how we get in (a GitHub invite or a collaborator invite). You do not have to add a DNS record before we start."
       : product === "deployvet_pro_29"
-      ? " After you pay on Stripe, you confirm you own the site (one DNS record or meta tag), then Pro turns on."
-      : " You pay on Stripe first. You prove you own the site (one DNS record or meta tag), unless we already verified it. Then an automated check runs. We email a link to the report when it is ready. You can print or save a PDF from that page.";
+      ? " After you pay, you confirm you own the site (one DNS record or meta tag), then Pro turns on."
+      : " You pay first. You prove you own the site (one DNS record or meta tag), unless we already verified it. Then an automated check runs. We email a link to the report when it is ready. You can print or save a PDF from that page.";
     dlg.querySelector("#buy-trust").textContent = product === "deployvet_fix_for_you" ? `${o.trust}${afterPay}` : `${o.trust} We only take a read-only look at your public site.${afterPay}`;
-    dlg.querySelector("#buy-pay").innerHTML = `Pay ${o.price} on Stripe <span aria-hidden="true">→</span>`;
+    dlg.querySelector("#buy-pay").innerHTML = `Continue to payment · ${o.price}`;
+    const payMount = dlg.querySelector("#buy-checkout");
+    if (payMount) { payMount.hidden = true; payMount.innerHTML = ""; }
+    if (window.DeployVetCheckout) DeployVetCheckout.destroy();
+    dlg.querySelector("form").hidden = false;
+    dlg.querySelector("#buy-pay").hidden = false;
     const u = a.dataset.domain || document.getElementById("url")?.value || "";
     const dom = dlg.querySelector("[name=domain]"); dom.value = u;
     const known = !!u && /\./.test(u);
@@ -545,6 +550,7 @@ window.DeployVet = { call, esc, friendly , attrib };
   });
   if (dlg) {
     dlg.querySelector(".close").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("close", () => { if (window.DeployVetCheckout) DeployVetCheckout.destroy(); });
     dlg.querySelector("#b-change").addEventListener("click", () => { dlg.querySelector("#b-for").hidden = true; dlg.querySelector("#b-domain-wrap").hidden = false; dlg.querySelector("[name=domain]").focus(); });
     dlg.querySelector("form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -552,16 +558,22 @@ window.DeployVet = { call, esc, friendly , attrib };
       const body = { product: f.get("product"), email: f.get("email"), domain: f.get("domain"), builder: f.get("builder"), ...attrib() };
       if (f.get("repo_url")) body.repo_url = f.get("repo_url");
       if (f.get("supabase_url")) body.supabase_url = f.get("supabase_url");
-      busy(btn, true, "Opening Stripe…");
+      busy(btn, true, "Opening payment…");
       try {
+        if (window.DeployVetCheckout) {
+          const started = await DeployVetCheckout.start({ body, mount: "#buy-checkout" });
+          if (started && started.client_secret) e.target.hidden = true;
+          busy(btn, false);
+          return;
+        }
         const r = await call("create-checkout", body);
         try { localStorage.setItem("dv_email", String(body.email || "").trim()); } catch (_) {}
         const order = { order_id: r.order_id, site_id: r.site_id, verify_token: r.verify_token, domain: body.domain, email: body.email, product: body.product };
         if (body.product === "deployvet_fix_for_you") order.pack = "fix";
         sessionStorage.setItem("dv_order", JSON.stringify(order));
-        location.href = r.url; // Stripe Checkout. The $60 fix collects access on the thanks page. Scans still wait for domain proof.
+        location.href = r.url; // hosted Stripe Checkout fallback
       } catch (err) {
-        if (body.product === "deployvet_pro_29" && !(err.status >= 400 && err.status < 500)) { location.href = "https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001"; return; } // backend down: fall back to the Stripe Payment Link
+        if (body.product === "deployvet_pro_29" && !(err.status >= 400 && err.status < 500)) { location.href = "https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001"; return; }
         const unknown = body.product === "deployvet_fix_for_you" && /unknown product/i.test(err.message || "");
         msg(document.getElementById("buy-result"), esc(unknown ? "The $60 card form is not switched on yet. Email support@deployvet.com with your site address and we will send a pay link. Nothing was charged." : err.message), "err"); busy(btn, false); }
     });

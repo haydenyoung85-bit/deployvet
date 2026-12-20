@@ -183,10 +183,12 @@
     <p class="small">Never paste a secret or service_role key.</p>
     </details>
     <div id="buy-result" class="notice" hidden aria-live="polite"></div>
-    <div class="row"><button type="submit" class="btn" id="buy-pay">Pay on Stripe <span aria-hidden="true">→</span></button></div>
+    <div class="row"><button type="submit" class="btn" id="buy-pay">Continue to payment</button></div>
+    <p class="small b-wallets">Card, Apple Pay, and Google Pay. Stripe handles the payment. We never see your card.</p>
     <p class="small b-trust" id="buy-trust"></p>
     <p class="small b-links">Help: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/sample-report.html" target="_blank" rel="noopener" data-track="sample-report-buy">Sample report</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
   </form>
+  <div id="buy-checkout" class="pay-embed" hidden></div>
 </dialog>
 <dialog id="roast" class="roast" aria-labelledby="roast-head">
     <button type="button" class="close" aria-label="Close results" data-track="roast-close">×</button>
@@ -194,6 +196,7 @@
 </dialog>
 <script src="/config.js"></script>
 <script src="/app.js" defer></script>
+<script src="/checkout.js" defer></script>
 <script src="/badge.js" defer></script>
 <script src="/nav.js" defer></script>
 <script src="/variants.js"></script>
