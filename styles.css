@@ -341,6 +341,12 @@ dialog.roast::backdrop{background:var(--bg2)}
 .foot .listed .lbadges6{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 100%;align-items:center;margin:2px 0}
 .foot .listed .lbadges6 a{display:block;line-height:0;text-decoration:none}
 .foot .listed .lbadges6 img{display:block;height:24px;width:auto;max-width:100%;border:0;padding:0;background:none}
+.foot details.listed{display:block;margin:14px auto 0;font-size:.8rem;line-height:1.5;opacity:.85}
+.foot details.listed summary{cursor:pointer;color:#c5ced8;font-weight:600}
+.foot details.listed p{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 0}
+.foot details.listed .lbadges,.foot details.listed .lbadges6{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.foot details.listed img{display:block;height:28px;width:auto;max-width:160px;background:none;border:0;padding:0}
+.foot details.listed a{text-decoration:none}
 
 /* checkout dialog: compact, email first */
 .b-more{margin:2px 0}.b-more summary{cursor:pointer;font-weight:600;padding:6px 0}
