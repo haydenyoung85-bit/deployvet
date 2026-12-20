@@ -55,6 +55,7 @@ The [fixes page](https://deployvet.com/fixes.html) says the usual offer on the c
 
 - [Home and free check](https://deployvet.com/): paste a link and run the free check
 - [Pricing](https://deployvet.com/pricing.html): the $60 fix, the free check, and the other prices
+- [Agencies and freelancers](https://deployvet.com/for/agencies.html): free client-site check, then DeployVet Pro at $29/month for up to 5 sites
 - [How it works](https://deployvet.com/how-it-works.html): from the free check to the $60 fix
 - [Methodology](https://deployvet.com/methodology.html): what is checked, what is not, and how scoring works
 - [How we grade](https://deployvet.com/how-we-grade.html)

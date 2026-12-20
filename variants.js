@@ -4,7 +4,7 @@
   var HOME = ["Is your business website leaking?", "Paste your link. Free 10-second check. We look at what a stranger can already see."];
   var HOMEC = ["Check a client website before you hand it over", "Enter the site's address. You get a score, the most important issue and how to fix it. Free, no signup, no card."];
   var HOMET = ["Outside-in website security check for businesses", "Enter a public URL. You get a score and the most important issue. It is not a pentest: it checks common, known problems such as exposed keys, open database tables and public config files."];
-  var AG = ["Check each client website before handoff", "A free outside check per site, plus a $39 Launch Pack for launch copy: landing-page rewrite, social posts and a launch email, delivered in 48 hours with one revision. Not a security service."];
+  var AG = ["Check each client website before handoff", "A free outside check per site. DeployVet Pro is $29 a month for up to 5 sites, with a weekly check. Cancel any time."];
   var BU = ["Check a live business website", "The free check shows your score and top issue. If something is wrong, we can fix it for $60 once. Nothing renews."];
   var V = {
     home: { reddit: HOMEC, groups: HOMEC, x: HOME, hn: HOMET },
