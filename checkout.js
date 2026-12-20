@@ -1,7 +1,8 @@
 // On-page Stripe Checkout for DeployVet. Card details stay in Stripe's form.
-// Needs DeployVet.call from app.js. The publishable key is public by design.
+// If embedded checkout is missing or cannot start, fall back to hosted Stripe Checkout.
 (function () {
   const C = window.DEPLOYVET_CONFIG || {};
+  const PRO_LINK = "https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001";
   const THANKS = {
     deployvet_fix_for_you: "/thanks.html?p=fix",
     deployvet_pro_29: "/thanks.html?p=pro",
@@ -37,20 +38,40 @@
     return /^pk_(live|test)_/.test(k) ? k : "";
   }
 
-  function notReady() {
-    const err = new Error("On-page checkout is not switched on yet. Email support@deployvet.com with your site address and we will send a pay link. Nothing was charged.");
-    err.status = 503;
+  function startFailed(message) {
+    const err = new Error(message || "On-page checkout could not start.");
+    err.fallback = true;
     return err;
   }
 
-  async function createSession(body) {
-    try {
-      return await DeployVet.call("embedded-checkout", { ...body, ui_mode: "embedded_page" });
-    } catch (e) {
-      // A missing function often fails the browser CORS check, so there is no HTTP status.
-      if (!e.status || e.status === 404) throw notReady();
-      throw e;
+  function shouldFallback(err) {
+    if (!err) return true;
+    if (err.fallback) return true;
+    if (!err.status || err.status === 404 || err.status >= 500) return true;
+    return false;
+  }
+
+  function rememberOrder(body, session) {
+    const order = {
+      order_id: session.order_id,
+      site_id: session.site_id,
+      verify_token: session.verify_token,
+      domain: body.domain,
+      email: body.email,
+      product: body.product,
+    };
+    if (body.product === "deployvet_fix_for_you") order.pack = "fix";
+    if (body.product === "deployvet_launch_pack") order.pack = "launch";
+    try { localStorage.setItem("dv_email", String(body.email || "").trim()); } catch (_) {}
+    try { sessionStorage.setItem("dv_order", JSON.stringify(order)); } catch (_) {}
+    if (body.product === "deployvet_launch_pack") {
+      try { sessionStorage.setItem("dv_lp_app", body.domain || ""); } catch (_) {}
     }
+  }
+
+  function go(url) {
+    try { sessionStorage.setItem("dv_pay_url", url); } catch (_) {}
+    location.href = url;
   }
 
   function destroy() {
@@ -70,39 +91,60 @@
     };
     if (typeof stripe.createEmbeddedCheckoutPage === "function") mounted = await stripe.createEmbeddedCheckoutPage(opts);
     else if (typeof stripe.initEmbeddedCheckout === "function") mounted = await stripe.initEmbeddedCheckout({ clientSecret, onComplete });
-    else throw new Error("This browser could not start the payment form. Try another browser, or email support@deployvet.com.");
+    else throw startFailed("This browser could not start the payment form.");
     mounted.mount(target);
     return mounted;
   }
 
-  async function start(opts) {
-    const body = opts.body || {};
-    const session = await createSession(body);
-    if (!session || !session.client_secret) throw notReady();
-    const key = publishableKey(session.publishable_key);
-    if (!key) throw new Error("The payment form is missing its public Stripe key. Email support@deployvet.com. Nothing was charged.");
-    const order = {
-      order_id: session.order_id,
-      site_id: session.site_id,
-      verify_token: session.verify_token,
-      domain: body.domain,
-      email: body.email,
-      product: body.product,
-    };
-    if (body.product === "deployvet_fix_for_you") order.pack = "fix";
-    if (body.product === "deployvet_launch_pack") order.pack = "launch";
-    try { localStorage.setItem("dv_email", String(body.email || "").trim()); } catch (_) {}
-    try { sessionStorage.setItem("dv_order", JSON.stringify(order)); } catch (_) {}
-    if (body.product === "deployvet_launch_pack") {
-      try { sessionStorage.setItem("dv_lp_app", body.domain || ""); } catch (_) {}
+  async function hostedCheckout(body) {
+    let r;
+    try {
+      r = await DeployVet.call("create-checkout", body);
+    } catch (err) {
+      if (body.product === "deployvet_pro_29" && !(err.status >= 400 && err.status < 500)) {
+        go(PRO_LINK);
+        return { fallback: "payment_link" };
+      }
+      if (!err.status) throw new Error("Could not reach DeployVet. Check your connection and try again.");
+      throw err;
     }
+    rememberOrder(body, r);
+    if (!r || !r.url) throw new Error("Checkout did not return a payment page. Please try again.");
+    go(r.url);
+    return r;
+  }
+
+  async function startEmbedded(opts) {
+    const body = opts.body || {};
+    const session = await DeployVet.call("embedded-checkout", { ...body, ui_mode: "embedded_page" });
+    if (!session || !session.client_secret) throw startFailed();
+    const key = publishableKey(session.publishable_key);
+    if (!key) throw startFailed("The payment form is missing its public Stripe key.");
+    rememberOrder(body, session);
     const mountEl = typeof opts.mount === "string" ? document.querySelector(opts.mount) : opts.mount;
-    if (!mountEl) throw new Error("The payment form could not open. Refresh the page and try again.");
+    if (!mountEl) throw startFailed("The payment form could not open.");
     mountEl.hidden = false;
     const go = () => { location.href = thanksPath(body.product); };
-    await mount(mountEl, session.client_secret, key, go);
+    try {
+      await mount(mountEl, session.client_secret, key, go);
+    } catch (err) {
+      mountEl.hidden = true;
+      mountEl.innerHTML = "";
+      destroy();
+      throw err.fallback ? err : startFailed(err.message);
+    }
     return session;
   }
 
-  window.DeployVetCheckout = { start, destroy, thanksPath, createSession };
+  async function start(opts) {
+    const body = (opts && opts.body) || {};
+    try {
+      return await startEmbedded(opts || {});
+    } catch (err) {
+      if (!shouldFallback(err)) throw err;
+      return hostedCheckout(body);
+    }
+  }
+
+  window.DeployVetCheckout = { start, destroy, thanksPath, hostedCheckout };
 })();

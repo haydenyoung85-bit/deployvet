@@ -560,11 +560,20 @@ window.DeployVet = { call, esc, friendly , attrib };
       if (f.get("supabase_url")) body.supabase_url = f.get("supabase_url");
       busy(btn, true, "Opening payment…");
       try {
-        if (!window.DeployVetCheckout) throw new Error("The payment form did not load. Refresh the page and try again.");
-        await DeployVetCheckout.start({ body, mount: "#buy-checkout" });
-        e.target.hidden = true;
-        busy(btn, false);
+        if (window.DeployVetCheckout) {
+          const started = await DeployVetCheckout.start({ body, mount: "#buy-checkout" });
+          if (started && started.client_secret) e.target.hidden = true;
+          busy(btn, false);
+          return;
+        }
+        const r = await call("create-checkout", body);
+        try { localStorage.setItem("dv_email", String(body.email || "").trim()); } catch (_) {}
+        const order = { order_id: r.order_id, site_id: r.site_id, verify_token: r.verify_token, domain: body.domain, email: body.email, product: body.product };
+        if (body.product === "deployvet_fix_for_you") order.pack = "fix";
+        sessionStorage.setItem("dv_order", JSON.stringify(order));
+        location.href = r.url; // hosted Stripe Checkout fallback
       } catch (err) {
+        if (body.product === "deployvet_pro_29" && !(err.status >= 400 && err.status < 500)) { location.href = "https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001"; return; }
         const unknown = body.product === "deployvet_fix_for_you" && /unknown product/i.test(err.message || "");
         msg(document.getElementById("buy-result"), esc(unknown ? "The $60 card form is not switched on yet. Email support@deployvet.com with your site address and we will send a pay link. Nothing was charged." : err.message), "err"); busy(btn, false); }
     });

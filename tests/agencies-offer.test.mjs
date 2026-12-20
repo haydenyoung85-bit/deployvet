@@ -30,6 +30,7 @@ test("agencies page leads with the free check, then Pro, and keeps Launch Pack l
   assert.match(main, /up to 5 sites/);
   assert.match(main, /data-buy="deployvet_pro_29"/);
   assert.match(main, /Start Pro: \$29\/mo/);
+  assert.match(main, /buy\.stripe\.com\/14A4gz2vR4zU2qG2GLes001/);
   assert.match(main, /id="lp-form"/);
   assert.match(main, /Continue to payment · \$39/);
   assert.ok(main.indexOf('id="check"') < main.indexOf('id="pro"'), "free check should come before Pro");

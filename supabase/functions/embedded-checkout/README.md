@@ -15,7 +15,7 @@ The static site cannot create a Stripe Checkout Session by itself. GitHub Pages 
 
 ## Deploy
 
-The function source is in this repo. It is not live until it is deployed to the DeployVet Supabase project.
+The function source is in this repo. It is not live until it is deployed to the DeployVet Supabase project. Until then, the site falls back to the current hosted Stripe Checkout so buyers can still pay.
 
 ```bash
 supabase functions deploy embedded-checkout --project-ref xlbjkhhcaqqxdviagymp

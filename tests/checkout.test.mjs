@@ -10,18 +10,18 @@ const read = (name) => fs.readFileSync(new URL(name, root), "utf8");
 
 const pages = ["index.html", "pricing.html", "for/agencies.html", "for/builders.html", "launch-pack.html"];
 
-test("buy buttons no longer send people to a Stripe-hosted checkout page", () => {
+test("on-page checkout stays first, and hosted Stripe remains the fallback", () => {
   const app = read("app.js");
   const launch = read("launch-form.js");
   const checkout = read("checkout.js");
   assert.match(checkout, /embedded-checkout/);
   assert.match(checkout, /client_secret/);
   assert.match(checkout, /createEmbeddedCheckoutPage|initEmbeddedCheckout/);
-  assert.doesNotMatch(app, /location\.href = r\.url/);
-  assert.doesNotMatch(launch, /location\.href = r\.url/);
-  assert.doesNotMatch(app, /buy\.stripe\.com/);
+  assert.match(checkout, /create-checkout/);
+  assert.match(checkout, /buy\.stripe\.com\/14A4gz2vR4zU2qG2GLes001/);
   assert.match(app, /DeployVetCheckout/);
   assert.match(launch, /DeployVetCheckout/);
+  assert.match(app, /buy\.stripe\.com\/14A4gz2vR4zU2qG2GLes001/);
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /checkout\.js/);
@@ -93,7 +93,7 @@ test("submitting the $60 form asks for on-page checkout and does not leave the s
   assert.equal(window.location.href.includes("checkout.stripe.com"), false);
 });
 
-test("a missing checkout function shows a plain message and still does not leave the site", async () => {
+test("a missing embedded checkout function falls back to hosted Stripe Checkout", async () => {
   const html = read("pricing.html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const calls = [];
   const dom = new JSDOM(html, { url: "https://deployvet.test/pricing.html", pretendToBeVisual: true, runScripts: "dangerously" });
@@ -102,9 +102,12 @@ test("a missing checkout function shows a plain message and still does not leave
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
   window.HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); };
-  window.fetch = async (url, req) => {
+  window.fetch = async (url) => {
     calls.push(String(url));
     if (String(url).includes("embedded-checkout")) throw new TypeError("Failed to fetch");
+    if (String(url).includes("create-checkout")) {
+      return { ok: true, status: 200, json: async () => ({ url: "https://checkout.stripe.com/c/pay/cs_test_hosted", order_id: "ord_1", site_id: "site_1", verify_token: "tok" }) };
+    }
     return { ok: true, status: 200, json: async () => ({}) };
   };
   window.eval(read("app.js"));
@@ -115,11 +118,35 @@ test("a missing checkout function shows a plain message and still does not leave
   buy.querySelector("[name=email]").value = "buyer@example.com";
   buy.querySelector("[name=domain]").value = "https://shop.example";
   buy.querySelector("form").requestSubmit();
-  for (let i = 0; i < 40 && doc.getElementById("buy-result").hidden; i++) await new Promise((r) => setTimeout(r, 10));
-  assert.match(doc.getElementById("buy-result").textContent, /not switched on yet/);
-  assert.equal(window.location.href.includes("checkout.stripe.com"), false);
+  for (let i = 0; i < 40 && !window.sessionStorage.getItem("dv_pay_url"); i++) await new Promise((r) => setTimeout(r, 10));
   assert.equal(calls.some((u) => u.includes("embedded-checkout")), true);
-  assert.equal(calls.some((u) => u.includes("create-checkout")), false);
+  assert.equal(calls.some((u) => u.includes("create-checkout")), true);
+  assert.equal(window.sessionStorage.getItem("dv_pay_url"), "https://checkout.stripe.com/c/pay/cs_test_hosted");
+  assert.doesNotMatch(doc.getElementById("buy-result").textContent, /not switched on yet/);
+});
+
+test("Pro falls back to the Stripe payment link when hosted checkout is down", async () => {
+  const html = read("pricing.html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const dom = new JSDOM(html, { url: "https://deployvet.test/pricing.html", pretendToBeVisual: true, runScripts: "dangerously" });
+  const { window } = dom;
+  window.DEPLOYVET_CONFIG = { SUPABASE_URL: "https://example.test", SUPABASE_ANON_KEY: "test-anon-key", STRIPE_PUBLISHABLE_KEY: "pk_test_51ExampleExampleExampleExampleExample12" };
+  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  window.HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
+  window.HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); };
+  window.fetch = async (url) => {
+    if (String(url).includes("embedded-checkout") || String(url).includes("create-checkout")) throw new TypeError("Failed to fetch");
+    return { ok: true, status: 200, json: async () => ({}) };
+  };
+  window.eval(read("app.js"));
+  window.eval(read("checkout.js"));
+  const doc = window.document;
+  doc.querySelector("[data-buy='deployvet_pro_29']").click();
+  const buy = doc.getElementById("buy");
+  buy.querySelector("[name=email]").value = "buyer@example.com";
+  buy.querySelector("[name=domain]").value = "https://shop.example";
+  buy.querySelector("form").requestSubmit();
+  for (let i = 0; i < 40 && !window.sessionStorage.getItem("dv_pay_url"); i++) await new Promise((r) => setTimeout(r, 10));
+  assert.equal(window.sessionStorage.getItem("dv_pay_url"), "https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001");
 });
 
 test("homepage directory badges stay in place", () => {
