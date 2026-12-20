@@ -68,9 +68,9 @@
         <li>Score history and before/after tracking</li>
         <li>Fix steps for whoever looks after the site, and PDF reports</li>
       </ul>
-      <a href="#buy" class="btn" data-buy="deployvet_pro_29" data-fallback="https://buy.stripe.com/14A4gz2vR4zU2qG2GLes001" data-track="agencies-pro">Start Pro: $29/mo</a>
+      <a href="#buy" class="btn" data-buy="deployvet_pro_29" data-track="agencies-pro">Start Pro: $29/mo</a>
     </div>
-    <p class="small" style="margin-top:14px">Payment is on Stripe. Tell us your other sites after you subscribe and we add them within one business day. Cancel any time. If something is wrong on one site, we can also fix it for $60 once. After you pay for that fix, you tell us how to get in.</p>
+    <p class="small" style="margin-top:14px">You pay on this page. Tell us your other sites after you subscribe and we add them within one business day. Cancel any time. If something is wrong on one site, we can also fix it for $60 once. After you pay for that fix, you tell us how to get in.</p>
   </div>
 </section>
 <section class="sec band" id="launch">
@@ -91,8 +91,10 @@
       <label for="lp-app">The site's address</label>
       <input id="lp-app" name="app" required placeholder="https://client-site.com">
       <div id="lp-result" class="notice" hidden aria-live="polite"></div>
-      <p><button type="submit" class="btn" id="lp-pay">Pay $39 on Stripe <span aria-hidden="true">→</span></button></p>
-      <p class="small">One-time $39. No subscription, nothing renews. Payment is on Stripe, we never see your card. After paying you fill in a short form (what the site does, who it's for, why it was built). No domain verification and no scan for this one. Questions: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
+      <p><button type="submit" class="btn" id="lp-pay">Continue to payment · $39</button></p>
+      <p class="small b-wallets">Card, Apple Pay, and Google Pay. Stripe handles the payment. We never see your card.</p>
+      <div id="lp-checkout" class="pay-embed" hidden></div>
+      <p class="small">One-time $39. No subscription, nothing renews. You pay on this page. After paying you fill in a short form (what the site does, who it's for, why it was built). No domain verification and no scan for this one. Questions: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
     </form>
   </div>
 </section>
@@ -139,10 +141,12 @@
     <p class="small">Never paste a secret or service_role key.</p>
     </details>
     <div id="buy-result" class="notice" hidden aria-live="polite"></div>
-    <div class="row"><button type="submit" class="btn" id="buy-pay">Pay on Stripe <span aria-hidden="true">→</span></button></div>
+    <div class="row"><button type="submit" class="btn" id="buy-pay">Continue to payment</button></div>
+    <p class="small b-wallets">Card, Apple Pay, and Google Pay. Stripe handles the payment. We never see your card.</p>
     <p class="small b-trust" id="buy-trust"></p>
     <p class="small b-links">Help: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/sample-report.html" target="_blank" rel="noopener" data-track="sample-report-buy">Sample report</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
   </form>
+  <div id="buy-checkout" class="pay-embed" hidden></div>
 </dialog>
 <dialog id="roast" class="roast" aria-labelledby="roast-head">
   <button type="button" class="close" aria-label="Close result" data-track="roast-close">×</button>
@@ -150,6 +154,7 @@
 </dialog>
 <script src="/config.js"></script>
 <script src="/app.js" defer></script>
+<script src="/checkout.js" defer></script>
 <script src="/badge.js" defer></script>
 <script src="/launch-form.js" defer></script>
 <script src="/nav.js" defer></script>

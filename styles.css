@@ -363,6 +363,9 @@ dialog.buy .b-for .linkbtn{min-height:44px;padding:0 6px}
 dialog.buy .row .btn{width:100%;min-height:50px}
 dialog.buy .b-trust{margin:8px 0 0;line-height:1.4}
 dialog.buy .b-links{margin:4px 0 0;line-height:1.5}
+dialog.buy .b-wallets,.lp .b-wallets{margin:8px 0 0;line-height:1.4}
+.pay-embed{margin-top:12px;min-height:120px}
+.pay-embed[hidden]{display:none}
 /* simple stacked forms on content pages */
 form.box label{display:block;font-weight:600;margin:12px 0 4px}
 form.box input:not([type=checkbox]):not(.hp),form.box textarea{display:block;width:100%;font:400 1rem var(--body);min-height:44px;padding:.55em .7em;border:1px solid #9aa8ba;border-radius:6px;background:#fff;color:var(--ink)}

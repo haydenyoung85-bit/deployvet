@@ -30,12 +30,11 @@ test("agencies page leads with the free check, then Pro, and keeps Launch Pack l
   assert.match(main, /up to 5 sites/);
   assert.match(main, /data-buy="deployvet_pro_29"/);
   assert.match(main, /Start Pro: \$29\/mo/);
-  assert.match(main, /buy\.stripe\.com\/14A4gz2vR4zU2qG2GLes001/);
   assert.match(main, /id="lp-form"/);
-  assert.match(main, /Pay \$39 on Stripe/);
+  assert.match(main, /Continue to payment · \$39/);
   assert.ok(main.indexOf('id="check"') < main.indexOf('id="pro"'), "free check should come before Pro");
   assert.ok(main.indexOf('id="pro"') < main.indexOf('id="launch"'), "Pro should come before Launch Pack");
-  assert.ok(main.indexOf("Start Pro: $29/mo") < main.indexOf("Pay $39 on Stripe"), "Pro checkout should come before Launch Pack checkout");
+  assert.ok(main.indexOf("Start Pro: $29/mo") < main.indexOf("Continue to payment · $39"), "Pro checkout should come before Launch Pack checkout");
   assert.doesNotMatch(page, /vibe coded/i);
   assert.match(read("variants.js"), /DeployVet Pro is \$29 a month for up to 5 sites/);
   assert.doesNotMatch(read("variants.js"), /\$39 Launch Pack/);

@@ -20,7 +20,7 @@ The how-it-works page says the exact change for a high or critical problem stays
 
 ## We fix it for you ($60)
 
-One-time payment in US dollars. Nothing renews. You pay on Stripe, and DeployVet does not see the card.
+One-time payment in US dollars. Nothing renews. You pay on the DeployVet page with card, Apple Pay, or Google Pay, and DeployVet does not see the card.
 
 - Run the free check first
 - DeployVet fixes what that check found, in your project

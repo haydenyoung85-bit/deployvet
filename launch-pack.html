@@ -55,8 +55,10 @@
 <label for="lp-app">Your site's address</label>
 <input id="lp-app" name="app" required placeholder="https://your-site.com">
 <div id="lp-result" class="notice" hidden aria-live="polite"></div>
-<p><button type="submit" class="btn" id="lp-pay">Pay $39 on Stripe <span aria-hidden="true">→</span></button></p>
-<p class="small">One-time $39. No subscription, nothing renews. Payment is on Stripe, we never see your card. After paying you fill in a short form (what the site does, who it's for, why you built it). No domain verification and no scan for this one. Questions: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
+<p><button type="submit" class="btn" id="lp-pay">Continue to payment · $39</button></p>
+<p class="small b-wallets">Card, Apple Pay, and Google Pay. Stripe handles the payment. We never see your card.</p>
+<div id="lp-checkout" class="pay-embed" hidden></div>
+<p class="small">One-time $39. No subscription, nothing renews. You pay on this page. After paying you fill in a short form (what the site does, who it's for, why you built it). No domain verification and no scan for this one. Questions: <a href="mailto:support@deployvet.com">support@deployvet.com</a> · <a href="/refunds.html">Refunds</a> · <a href="/terms.html">Terms</a></p>
 </form>
 <h2>Questions</h2>
 <details><summary>Who writes it?</summary><p>It is written with AI assistance from the details you give us and delivered by DeployVet, which is run by Hayden Young. Edit it freely before you publish.</p></details>
@@ -76,6 +78,7 @@
 </footer>
 <script src="/config.js"></script>
 <script src="/app.js"></script>
+<script src="/checkout.js"></script>
 <script src="/launch-form.js"></script>
 <script src="/nav.js" defer></script>
 <script src="/track.js" defer></script>
