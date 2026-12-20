@@ -91,6 +91,12 @@ test("Start Pro on the agencies page opens the $29/mo checkout", async () => {
   assert.equal(calls.some((c) => c.url.includes("create-checkout")), false);
 });
 
+test("hero notices and checkout fields stay readable on the agencies page", () => {
+  const css = read("styles.css");
+  assert.match(css, /\.hero \.notice,\.hero \.result-offers\{color:var\(--ink\)/);
+  assert.match(css, /dialog\.buy input,dialog\.buy select\{[^}]*width:100%/);
+});
+
 test("existing prices stay the same", () => {
   const pricing = read("pricing.html");
   assert.match(pricing, /\$29\/mo/);

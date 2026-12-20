@@ -68,6 +68,10 @@ h3{font-size:1.1rem}
 .hero h1,.hero .kicker{color:#fff}
 .hero .lead,.hero .small{color:#c5ced8}
 .hero .kicker{color:#9ad4b8}
+.hero .notice,.hero .result-offers{color:var(--ink);background:#fff;border:var(--line);border-radius:6px;padding:10px 14px}
+.hero .notice.err{border-left:4px solid var(--bad);background:#fdf2f1}
+.hero .notice.ok{border-left:4px solid var(--good);background:#f0f8f3}
+.hero .result-offers .small,.hero .notice .small{color:var(--slate)}
 .hero-in{padding-top:32px;padding-bottom:32px;position:relative}
 .kicker{display:block;font:600 .8rem var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
 .hero h1{max-width:760px}
@@ -171,7 +175,8 @@ dialog.buy{border:var(--line);border-radius:8px;padding:20px 18px;max-width:520p
 dialog::backdrop{background:rgba(18,21,26,.55)}
 dialog.buy form{display:grid;gap:6px}
 dialog.buy label{font-weight:600;font-size:.95rem}
-dialog.buy input,dialog.buy select{font:400 1rem var(--body);border:1px solid #9aa8ba;border-radius:6px;padding:.55em .7em;background:#fff;min-height:44px}
+dialog.buy input,dialog.buy select{font:400 1rem var(--body);border:1px solid #9aa8ba;border-radius:6px;padding:.55em .7em;background:#fff;min-height:44px;width:100%}
+dialog.buy #b-domain-wrap{display:grid;gap:6px}
 .pro-plan{display:flex;gap:14px}
 .opt{font-weight:400;color:var(--muted)}
 .close{position:absolute;top:10px;right:10px;width:44px;height:44px;font:400 1.6rem/1 var(--head);color:var(--navy);background:#fff;border:var(--line);border-radius:6px;cursor:pointer}
