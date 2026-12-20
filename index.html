@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is your AI-built app leaking? | DeployVet</title>
-<meta name="description" content="Paste your Lovable, Bolt, Vercel, or Netlify link. Free 10-second check. If something's wrong, we fix it for $60. Fixed within 48 hours or your money back.">
+<title>Is your business website leaking? | DeployVet</title>
+<meta name="description" content="Paste your business website. Free 10-second check. If something is wrong, we fix it for $60. Fixed within 48 hours or your money back.">
 <link rel="canonical" href="https://deployvet.com/">
-<meta property="og:description" content="Paste your link. Free 10-second check. If something's wrong, we fix it for $60.">
+<meta property="og:description" content="Paste your business website. Free 10-second check. If something is wrong, we fix it for $60.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
+<meta name="twitter:description" content="Free outside-in website security check for businesses. A score, your most important issue and how to fix it.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#fbfaf7">
+<meta name="twitter:image:alt" content="DeployVet: website security check for businesses">
+<meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DeployVet">
 <meta property="og:url" content="https://deployvet.com/">
-<meta property="og:title" content="Is your AI-built app leaking?">
+<meta property="og:title" content="Is your business website leaking?">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/home.css">
 <script type="application/ld+json">
@@ -34,7 +34,7 @@
 ]}
 </script>
 </head>
-<body data-board-limit="5" class="indie">
+<body data-board-limit="5" class="firm">
 <header class="nav">
   <div class="wrap nav-in">
     <a href="/" class="brand" aria-label="DeployVet home"><img src="/assets/logo.svg" alt="DeployVet" width="187" height="48"></a>
@@ -51,80 +51,109 @@
 </header>
 
 <main>
-<section class="in-hero">
-  <p class="kicker-hand">For your own Lovable, Bolt, Vercel, or Netlify app</p>
-  <h1>Is your AI-built app leaking?</h1>
-  <p class="lead">Paste your link. Free 10-second check.</p>
-  <form id="check" class="url-form in-form" action="#" novalidate>
-    <label for="url" class="sr">Site address</label>
-    <input id="url" type="url" placeholder="https://your-app.vercel.app" required>
-    <button type="submit" class="btn">Check it free</button>
-  </form>
-  <div id="check-result" class="notice" hidden aria-live="polite"></div>
-  <p class="fine">No signup. No card. Only check an app you made. This is not a break-in test.</p>
-  <p class="live-count" id="live-checks" hidden></p>
-  <figure class="shot" aria-label="Example of a result">
-    <p class="stamp" aria-hidden="true">C</p>
-    <p class="shot-h">Example, not a real app</p>
-    <ul class="stickies">
-      <li><b>High.</b> Strangers can read your database.</li>
-      <li><b>Medium.</b> Your source code is public.</li>
-      <li><b>Low.</b> Browsers are not told which code is allowed to run.</li>
+<section class="firm-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker-firm">For businesses and the people who look after their websites</p>
+      <h1>Is your business website leaking?</h1>
+      <p class="lead">Paste your link. Free 10-second check. We look at what a stranger can already see.</p>
+      <form id="check" class="url-form firm-form" action="#" novalidate>
+        <label for="url" class="sr">Site address</label>
+        <input id="url" type="url" placeholder="https://yourbusiness.com" required>
+        <button type="submit" class="btn">Check it free</button>
+      </form>
+      <div id="check-result" class="notice" hidden aria-live="polite"></div>
+      <p class="fine">No signup. No card. Only check a site you own or look after. This is not a break-in test.</p>
+      <p class="live-count" id="live-checks" hidden></p>
+    </div>
+    <figure class="report" aria-label="Example of a result">
+      <p class="report-kicker">Example report, not a real customer</p>
+      <div class="report-top">
+        <p class="report-score">62<small>/100</small></p>
+        <p class="report-grade" aria-hidden="true">C</p>
+      </div>
+      <p class="report-site">example-bakery.com · outside check</p>
+      <ul class="report-list">
+        <li><b class="sev-h">High</b><span>Strangers can read the customer database.</span></li>
+        <li><b class="sev-m">Medium</b><span>The site's original source code is public.</span></li>
+        <li><b class="sev-l">Low</b><span>Browsers are not told which code is allowed to run.</span></li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<section class="firm-sec" id="checks">
+  <div class="wrap">
+    <h2>What it checks</h2>
+    <ul class="plain">
+      <li>API keys and secrets left in the page code</li>
+      <li>Supabase or Firebase databases that anyone can read</li>
+      <li>HTTPS, redirects and certificate problems</li>
+      <li>Missing security headers and exposed files such as <code>.env</code> or <code>.git</code></li>
+      <li>Broken links, missing pages and source maps that show your code</li>
     </ul>
-  </figure>
+    <p class="more"><a href="/methodology.html">Every check, explained</a></p>
+  </div>
 </section>
 
-<section class="in-sec" id="checks">
-  <h2>What it checks</h2>
-  <ul class="plain">
-    <li>API keys and secrets left in the page code</li>
-    <li>Supabase or Firebase databases that anyone can read</li>
-    <li>HTTPS, redirects and certificate problems</li>
-    <li>Missing security headers and exposed files such as <code>.env</code> or <code>.git</code></li>
-    <li>Broken links, missing pages and source maps that show your code</li>
-  </ul>
-  <p class="more"><a href="/methodology.html">Every check, explained</a></p>
+<section class="firm-sec" id="pricing">
+  <div class="wrap">
+    <h2>If something's wrong</h2>
+    <p class="pline"><b>$60 once.</b> We fix it for you. Fixed within 48 hours or your money back.</p>
+    <p class="more"><a href="/pricing.html">Other ways to buy</a></p>
+  </div>
 </section>
 
-<section class="in-sec" id="pricing">
-  <h2>If something's wrong</h2>
-  <p class="pline"><b>$60 once.</b> We fix it for you. Fixed within 48 hours or your money back.</p>
-  <p class="more"><a href="/pricing.html">Other ways to buy</a></p>
+<section class="firm-sec" id="who">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <div class="who">
+      <p>Local shops, clinics, trades and other small businesses that need a straight answer about the public website.</p>
+      <p>Companies that want a fast outside check before a launch, a redesign, or a vendor handoff.</p>
+      <p>Agencies and freelancers who look after client websites and need a report they can stand behind.</p>
+    </div>
+  </div>
 </section>
 
-<section class="in-sec" id="faq">
-  <h2>Questions</h2>
-  <details><summary>Is this a penetration test?</summary><p>No. DeployVet only looks at what anyone on the internet can already see. It finds common, real mistakes, but a clean result is not a guarantee that a site is safe.</p></details>
-  <details><summary>Can I check a site I don't own?</summary><p>No. Only check an app you made or were asked to look after.</p></details>
-  <details><summary>Will you charge me later?</summary><p>The free check never charges you. The fix is $60 once. Nothing renews.</p></details>
-  <p class="more"><a href="/pricing.html#more-faq">More questions</a></p>
+<section class="firm-sec" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is this a penetration test?</summary><p>No. DeployVet only looks at what anyone on the internet can already see. It finds common, real mistakes, but a clean result is not a guarantee that a site is safe.</p></details>
+    <details><summary>Can I check a site I don't own?</summary><p>No. Only check a site you own or were asked to look after.</p></details>
+    <details><summary>Will you charge me later?</summary><p>The free check never charges you. The fix is $60 once. Nothing renews.</p></details>
+    <p class="more"><a href="/pricing.html#more-faq">More questions</a></p>
+  </div>
 </section>
 
-<section class="in-sec" id="guides">
-  <h2>Guides</h2>
-  <ul class="guide-chips">
-    <li><a href="/guides/is-my-lovable-app-secure.html">Is my Lovable app secure?</a></li>
-    <li><a href="/guides/bolt-new-app-security-checklist.html">Bolt.new app security checklist</a></li>
-    <li><a href="/guides/cursor-app-security.html">Security for apps built with Cursor</a></li>
-    <li><a href="/guides/replit-app-security-before-launch.html">Replit app security before launch</a></li>
-    <li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a></li>
-    <li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li>
-    <li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed</a></li>
-    <li><a href="/guides/stripe-success-page-is-not-proof-of-payment.html">Stripe success page is not proof of payment</a></li>
-    <li><a href="/guides/why-does-my-website-say-not-secure.html">Why does my website say "Not secure"?</a></li>
-    <li><a href="/guides/how-do-i-know-if-my-website-was-hacked.html">How do I know if my website was hacked?</a></li>
-    <li><a href="/guides/is-my-website-secure.html">Is my website secure?</a></li>
-    <li><a href="/guides/ssl-certificate-expired-what-to-do.html">My SSL certificate expired</a></li>
-    <li><a href="/guides/exposed-javascript-source-maps.html">Exposed JavaScript source maps</a></li>
-  </ul>
+<section class="firm-sec" id="guides">
+  <div class="wrap">
+    <h2>Guides</h2>
+    <ul class="guide-list">
+      <li><a href="/guides/is-my-website-secure.html">Is my website secure?</a></li>
+      <li><a href="/guides/is-my-lovable-app-secure.html">Can strangers read your website database?</a></li>
+      <li><a href="/guides/bolt-new-app-security-checklist.html">Website security checklist before launch</a></li>
+      <li><a href="/guides/cursor-app-security.html">Keys, logins and access on a business site</a></li>
+      <li><a href="/guides/replit-app-security-before-launch.html">Before a business website goes live</a></li>
+      <li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a></li>
+      <li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li>
+      <li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed</a></li>
+      <li><a href="/guides/stripe-success-page-is-not-proof-of-payment.html">Stripe success page is not proof of payment</a></li>
+      <li><a href="/guides/why-does-my-website-say-not-secure.html">Why does my website say "Not secure"?</a></li>
+      <li><a href="/guides/how-do-i-know-if-my-website-was-hacked.html">How do I know if my website was hacked?</a></li>
+      <li><a href="/guides/ssl-certificate-expired-what-to-do.html">My SSL certificate expired</a></li>
+      <li><a href="/guides/exposed-javascript-source-maps.html">Exposed JavaScript source maps</a></li>
+    </ul>
+  </div>
 </section>
 </main>
 
-<footer class="in-foot">
-  <p>DeployVet is made by Hayden Young. Write to <a href="mailto:support@deployvet.com">support@deployvet.com</a>.</p>
-  <p class="fl"><a href="/how-it-works.html">How it works</a> <a href="/sample-report.html">Sample report</a> <a href="/guides/">Guides</a> <a href="/for/agencies.html">Agencies</a> <a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refunds.html">Refunds</a></p>
-  <details class="listed"><summary>Directories that list DeployVet</summary><p> <span class="lbadges"><a href="https://theaitoolsdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://theaitoolsdir.com/badge/deployvet.svg" alt="Featured on TheAIToolsDir" width="182" height="46"></a><a href="https://thesaasdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://thesaasdir.com/badge/deployvet.svg" alt="Featured on TheSaaSDir" width="182" height="46"></a><a class="fz" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge"></a></span> <span class="lbadges6"><a href="https://indielineup.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://indielineup.com/badge/deployvet.svg" alt="Featured on IndieLineup" width="182" height="46"></a><a href="https://saaslineup.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://saaslineup.com/badge/deployvet.svg" alt="Featured on SaaSLineup" width="182" height="46"></a><a href="https://themicrosaasdir.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://themicrosaasdir.com/badge/deployvet.svg" alt="Featured on TheMicroSaaSDir" width="182" height="46"></a><a href="https://thedevtoolsdir.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolsdir.com/badge/deployvet.svg" alt="Featured on TheDevToolsDir" width="182" height="46"></a><a href="https://thedevtoolsindex.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolsindex.com/badge/deployvet.svg" alt="Featured on TheDevToolsIndex" width="182" height="46"></a><a href="https://thedevtoolslist.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolslist.com/badge/deployvet.svg" alt="Featured on TheDevToolsList" width="182" height="46"></a></span> <a class="rw" href="https://launchfree.io/listings/deployvet.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a> <a class="fd" href="https://findly.tools/deployvet?utm_source=deployvet" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a> <a href="https://twelve.tools/" rel="noopener" target="_blank">Twelve Tools</a> <a href="https://dang.ai/" rel="noopener" target="_blank">Dang.ai</a> <a href="https://www.toolpilot.ai/" rel="noopener" target="_blank">ToolPilot</a> <a href="https://saasvault.pro/" rel="noopener" target="_blank">SaaSVault</a></p></details>
-  <p class="copy">© 2026 DeployVet</p>
+<footer class="firm-foot">
+  <div class="wrap">
+    <p>DeployVet is made by Hayden Young. Write to <a href="mailto:support@deployvet.com">support@deployvet.com</a>.</p>
+    <p class="fl"><a href="/how-it-works.html">How it works</a> <a href="/sample-report.html">Sample report</a> <a href="/guides/">Guides</a> <a href="/for/agencies.html">Agencies</a> <a href="/for/builders.html">Live sites</a> <a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/refunds.html">Refunds</a></p>
+    <details class="listed"><summary>Directories that list DeployVet</summary><p> <span class="lbadges"><a href="https://theaitoolsdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://theaitoolsdir.com/badge/deployvet.svg" alt="Featured on TheAIToolsDir" width="182" height="46"></a><a href="https://thesaasdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://thesaasdir.com/badge/deployvet.svg" alt="Featured on TheSaaSDir" width="182" height="46"></a><a class="fz" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge"></a></span> <span class="lbadges6"><a href="https://indielineup.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://indielineup.com/badge/deployvet.svg" alt="Featured on IndieLineup" width="182" height="46"></a><a href="https://saaslineup.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://saaslineup.com/badge/deployvet.svg" alt="Featured on SaaSLineup" width="182" height="46"></a><a href="https://themicrosaasdir.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://themicrosaasdir.com/badge/deployvet.svg" alt="Featured on TheMicroSaaSDir" width="182" height="46"></a><a href="https://thedevtoolsdir.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolsdir.com/badge/deployvet.svg" alt="Featured on TheDevToolsDir" width="182" height="46"></a><a href="https://thedevtoolsindex.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolsindex.com/badge/deployvet.svg" alt="Featured on TheDevToolsIndex" width="182" height="46"></a><a href="https://thedevtoolslist.com/product/deployvet?ref=badge" rel="dofollow"><img src="https://thedevtoolslist.com/badge/deployvet.svg" alt="Featured on TheDevToolsList" width="182" height="46"></a></span> <a class="rw" href="https://launchfree.io/listings/deployvet.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a> <a class="fd" href="https://findly.tools/deployvet?utm_source=deployvet" target="_blank" rel="noopener noreferrer"><img src="https://findly.tools/badges/findly-tools-badge-light.svg" alt="Featured on Findly.tools" width="175" height="55" /></a> <a href="https://twelve.tools/" rel="noopener" target="_blank">Twelve Tools</a> <a href="https://dang.ai/" rel="noopener" target="_blank">Dang.ai</a> <a href="https://www.toolpilot.ai/" rel="noopener" target="_blank">ToolPilot</a> <a href="https://saasvault.pro/" rel="noopener" target="_blank">SaaSVault</a></p></details>
+    <p class="copy">© 2026 DeployVet</p>
+  </div>
 </footer>
 <dialog id="buy" class="buy" aria-labelledby="buy-title">
   <button type="button" class="close" aria-label="Close" data-track="buy-close">×</button>
@@ -134,11 +163,11 @@
     <input type="hidden" name="product" value="deployvet_scan_once">
     <label for="b-email">Your email <span class="opt" id="b-email-hint">(we email a link to the report here)</span></label><input id="b-email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
     <p class="b-for" id="b-for" hidden>For: <b id="b-host"></b> · <button type="button" class="linkbtn" id="b-change">change</button></p>
-    <div id="b-domain-wrap"><label for="b-domain">Your site's address</label><input id="b-domain" name="domain" required placeholder="https://your-site.com"></div>
+    <div id="b-domain-wrap"><label for="b-domain">Your site's address</label><input id="b-domain" name="domain" required placeholder="https://yourbusiness.com"></div>
     <details class="b-more"><summary>Optional: platform, repository, database project</summary>
     <label for="b-builder">Built with <span class="opt">(optional)</span></label>
-    <select id="b-builder" name="builder"><option value="lovable">Lovable</option><option value="bolt">Bolt</option><option value="replit">Replit</option><option value="cursor">Cursor</option><option value="v0">v0</option><option value="bubble">Bubble</option><option value="other" selected>Other</option></select>
-    <label for="b-repo">Public GitHub repo <span class="opt">(optional)</span></label><input id="b-repo" name="repo_url" placeholder="https://github.com/you/app">
+    <select id="b-builder" name="builder"><option value="wordpress">WordPress</option><option value="shopify">Shopify</option><option value="squarespace">Squarespace</option><option value="wix">Wix</option><option value="webflow">Webflow</option><option value="custom">Custom-built</option><option value="other" selected>Other</option></select>
+    <label for="b-repo">Public GitHub repo <span class="opt">(optional)</span></label><input id="b-repo" name="repo_url" placeholder="https://github.com/your-company/website">
     <label for="b-sb">Supabase project URL <span class="opt">(optional)</span></label><input id="b-sb" name="supabase_url" placeholder="https://xxxx.supabase.co">
     <p class="small">Never paste a secret or service_role key.</p>
     </details>

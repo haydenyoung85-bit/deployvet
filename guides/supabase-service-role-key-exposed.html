@@ -9,12 +9,12 @@
 <meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="twitter:image:alt" content="DeployVet: website security check for businesses">
+<meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -116,14 +116,14 @@
 <p class="eyebrow"><a href="/guides/">Guides</a></p>
 <h1>Supabase service_role key exposed: what to do, in order</h1>
 <p class="answer">A Supabase service_role key (or a newer sb_secret_ key) bypasses Row Level Security. Anyone who holds one can read, change or delete any row in your database. If one ever reached a browser bundle, a public repo or a screenshot, treat it as compromised. Move it to server-side code first, then rotate it, then look for misuse.</p>
-<h2>How it usually happens in AI-built apps</h2>
+<h2>How it usually happens on a business website</h2>
 <ul>
-<li>The key is put in a public environment variable, such as <code>VITE_SUPABASE_SERVICE_ROLE_KEY</code> (Vite, Lovable, Bolt) or <code>NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY</code> (Next.js, v0). Those prefixes exist to ship values to the browser.</li>
-<li>An AI agent swaps in the service key to make a permissions error go away.</li>
+<li>The key is put in a public environment variable, such as <code>VITE_SUPABASE_SERVICE_ROLE_KEY</code> or <code>NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY</code>. Those prefixes exist to ship values to the browser.</li>
+<li>Someone swaps in the service key to make a permissions error go away.</li>
 <li>A <code>.env</code> file is committed to git once, then deleted later. It stays in the history.</li>
 <li>A host serves <code>/.env</code> or <code>/.git/</code> by mistake.</li>
 </ul>
-<p>The normal <code>anon</code> or publishable key is different. It is meant to be public, and your Row Level Security policies decide what it can reach. See <a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a>.</p>
+<p>The normal <code>anon</code> or publishable key is different. It is meant to be public, and your Row Level Security policies decide what it can reach. See <a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a>.</p>
 <h2>Step 1: Confirm what is exposed</h2>
 <p>Find your bundle file names in the page source, then search them from a terminal:</p>
 <pre><code class="language-bash">curl -s https://your-app.com/assets/index-XXXX.js \
@@ -142,7 +142,7 @@ git log --all --oneline -- .env .env.local
 <ol>
 <li>Create a new secret key in your project's API key settings.</li>
 <li>Replace the old key everywhere: host environment variables, CI secrets and Edge Function secrets.</li>
-<li>Confirm each part of the app works on the new key.</li>
+<li>Confirm each part of the site works on the new key.</li>
 <li>Retire the old key. A secret key can be deleted, and legacy JWT keys can be deactivated.</li>
 <li>Verify that a request with the old key now fails.</li>
 </ol>
@@ -155,20 +155,20 @@ git log --all --oneline -- .env .env.local
 <li>Add a build check that fails if <code>sb_secret_</code> or a service_role token appears in the build output.</li>
 <li>Turn on GitHub secret scanning and push protection if you use GitHub.</li>
 <li>Use a secret-scanning pre-commit hook such as gitleaks.</li>
-<li>Re-check your RLS policies. A leaked secret key often means the app was relying on it instead of policies.</li>
+<li>Re-check your RLS policies. A leaked secret key often means the site was relying on it instead of policies.</li>
 <li>Check that <a href="/guides/exposed-javascript-source-maps.html">source maps</a> are not public, since they make code easier to search.</li>
 </ul>
 <h2>How DeployVet fits</h2><p>The free check searches your public JavaScript files for secret-looking keys, including Supabase service_role tokens and sb_secret_ keys, and reports them as critical findings. It cannot see keys that never reach the browser, your git history, or your server logs. The paid Scan can also read a public GitHub repository you point it to.</p>
 <h2>FAQ</h2>
 <div class="faq"><details><summary>Is the Supabase anon key a leaked key?</summary><p>No. It is built to be public. Your protection comes from Row Level Security.</p></details><details><summary>I removed the key from my code. Am I safe?</summary><p>Not yet. It may still be in git history, old deployments or cached files. Rotate the key.</p></details><details><summary>Do I need to rotate if nobody seems to have used it?</summary><p>Yes. You cannot tell who copied a public file. Rotating is the only way to be sure the old key stops working.</p></details><details><summary>Does DeployVet find an exposed service_role key?</summary><p>If it is in a public script or file on your live site, yes. The Free check reports it as a critical finding.</p></details></div>
 <div class="cta-box"><h2>Check your site for free</h2><p>DeployVet checks your live site from the outside, like a stranger would. You get a score out of 100 and the most important finding with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div><p class="note">DeployVet is an outside-in check, not an audit, a penetration test or a certification. It sees only what a stranger can reach from the public internet, and a clean result is not a guarantee. Only check sites you own or have permission to check. See the <a href="/methodology.html">methodology</a> for what is and is not checked.</p>
-<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a></li><li><a href="/guides/exposed-javascript-source-maps.html">Exposed JavaScript source maps: how to check and fix</a></li><li><a href="/guides/is-my-lovable-app-secure.html">Is my Lovable app secure?</a></li></ul><p><a href="/guides/">All guides</a></p>
+<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a></li><li><a href="/guides/exposed-javascript-source-maps.html">Exposed JavaScript source maps: how to check and fix</a></li><li><a href="/guides/is-my-lovable-app-secure.html">Can strangers read your website database?</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>

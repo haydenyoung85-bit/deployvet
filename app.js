@@ -44,7 +44,7 @@ window.DeployVet = { call, esc, friendly , attrib };
   const shareLead = (r, g, withUrl) => `I ran a DeployVet outside security check on ${withUrl && r.url ? r.url : "my site"}: ${r.score}/100 (grade ${g}). Check yours:`;
   const shareText = (r, g, withUrl, how) => `${shareLead(r, g, withUrl)} ${siteFor(how)}`;
   // Context from the real scan data. The result copy is built from this.
-  const hostOf = (u) => String(u || "").replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "").toLowerCase() || "your app";
+  const hostOf = (u) => String(u || "").replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "").toLowerCase() || "your site";
   const pathOf = (u, host) => { const s = String(u || "").replace(/^[a-z]+:\/\//i, "").replace(/\/$/, ""); return s.includes("/") ? s : (s || host); };
   // <lockinfo>
   // Counts. Trust a server number only when it is a real finite number: null / "" / undefined / NaN are NOT zero.
@@ -68,22 +68,22 @@ window.DeployVet = { call, esc, friendly , attrib };
   }
   // </lockinfo>
   // <findings>
-  // Plain consequence for the person who owns the app. High and critical keep the title only.
+  // Plain consequence for the person who owns the site. High and critical keep the title only.
   function consequence(f) {
     const hay = `${(f && f.id) || ""} ${(f && f.title) || ""} ${(f && f.category) || ""}`;
     if (/api key|secret|service_role|leaked|token|stripe key|private key/i.test(hay)) return "A key that should stay private is in the public page. Anyone can copy it and use your account.";
     if (/content-security-policy|\bcsp\b|missing_csp/i.test(hay)) return "A browser can run extra code on your page. Someone could slip a fake login or steal what people type.";
-    if (/source map|sourcemap/i.test(hay)) return "Your original code is public. Someone can read how the app is built.";
+    if (/source map|sourcemap/i.test(hay)) return "Your original code is public. Someone can read how the site is built.";
     if (/row level|\brls\b|database|supabase table|open table/i.test(hay)) return "People can read or change rows in your database without an account. That can include your users' info.";
     if (/\.env|environment file|git_exposed|\.git\b|backup/i.test(hay)) return "Project files that should stay private are on the open web. They can hold passwords or show your whole project.";
     if (/https|certificate|\bssl\b|mixed content|not secure/i.test(hay)) return "The browser may warn people the site is not private, and someone on the same network can read what they send.";
     if (/hsts|strict-transport/i.test(hay)) return "A visitor can be sent to the unsafe version of your site before the lock kicks in.";
     if (/x-frame|clickjack|framing/i.test(hay)) return "Another site can hide yours in a frame and trick someone into clicking the wrong thing.";
-    if (/cors|access-control/i.test(hay)) return "Other websites may be allowed to call your app and read the answer.";
+    if (/cors|access-control/i.test(hay)) return "Other websites may be allowed to call your site and read the answer.";
     if (/\badmin\b/i.test(hay)) return "An admin page answers without a login. A stranger might get in.";
     if (/robots|sitemap|meta description|page title/i.test(hay)) return "Search engines may skip or misread the page. That costs you visitors.";
     if (/broken|404|dead link/i.test(hay)) return "A page or link is dead. People hit a wall and leave.";
-    return "This is something a stranger can already see. It can cause trouble for you or the people using the app.";
+    return "This is something a stranger can already see. It can cause trouble for you or the people using the site.";
   }
   function listFindings(r) {
     const raw = Array.isArray(r && r.findings) && r.findings.length ? r.findings : [r && r.topIssue].concat((r && r.locked && r.locked.rows) || []);
@@ -229,7 +229,7 @@ window.DeployVet = { call, esc, friendly , attrib };
     const extra = Math.max(0, total - named.length);
     const head = good || (!named.length && !total) ? "All clear" : HEADS[g];
     const sub = good || (!named.length && !total)
-      ? `${c.host} scored ${r.score}/100. Nothing serious showed up. That is not a promise the app is safe. It means this check did not find a serious problem.`
+      ? `${c.host} scored ${r.score}/100. Nothing serious showed up. That is not a promise the site is safe. It means this check did not find a serious problem.`
       : `${c.host} scored ${r.score}/100. ${S(total, "issue")} showed up.`;
     let burns = named.map((f) => `<li class="note">
       <span class="sev ${esc(f.severity)}">${esc(SEVNAME[f.severity] || f.severity)}</span>
@@ -313,15 +313,15 @@ window.DeployVet = { call, esc, friendly , attrib };
   async function drawCard({ score, grade, host, head, sub }) {
     const W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const x = cv.getContext("2d");
-    const F = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-    const gc = { A: "#17703f", B: "#17703f", C: "#8a5a00", D: "#b4400f", F: "#b42318" }[grade] || "#0b2545";
-    x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#0b2545"; x.fillRect(0, 0, 18, H);
+    const F = 'Georgia, "Times New Roman", serif';
+    const gc = { A: "#1f6a45", B: "#1f6a45", C: "#8a5a12", D: "#9c3d24", F: "#9c2a1f" }[grade] || "#1a332c";
+    x.fillStyle = "#f3eee4"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#1a332c"; x.fillRect(0, 0, 18, H);
     x.fillStyle = gc; x.fillRect(18, 0, 6, H);
     x.textBaseline = "alphabetic"; x.textAlign = "left";
-    x.fillStyle = "#0b2545"; x.font = `700 40px ${F}`; x.fillText("DeployVet", 80, 100);
-    x.fillStyle = "#475569"; x.font = `500 28px ${F}`; x.fillText("Website security and bug check", 80, 146);
-    x.fillStyle = "#0b2545"; x.font = `700 220px ${F}`; x.fillText(String(score), 76, 400);
+    x.fillStyle = "#1a332c"; x.font = `700 40px ${F}`; x.fillText("DeployVet", 80, 100);
+    x.fillStyle = "#4a453c"; x.font = `500 28px ${F}`; x.fillText("Website security check for businesses", 80, 146);
+    x.fillStyle = "#1a332c"; x.font = `700 220px ${F}`; x.fillText(String(score), 76, 400);
     const sw = x.measureText(String(score)).width; x.font = `500 52px ${F}`; x.fillStyle = "#64748b"; x.fillText("/100", 90 + sw, 400);
     x.fillStyle = gc; x.fillRect(900, 190, 190, 190); x.fillStyle = "#fff"; x.font = `700 130px ${F}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(grade, 995, 290);
     x.textAlign = "left"; x.textBaseline = "alphabetic";
@@ -512,7 +512,7 @@ window.DeployVet = { call, esc, friendly , attrib };
   const OFFER = {
     deployvet_fix_for_you: { name: "We fix it for you", price: "$60", what: "We fix the problems this check found. Fixed within 48 hours of getting access, or your money back.", trust: "One-time $60. Nothing renews." },
     deployvet_pro_29: { name: "DeployVet Pro", price: "$29/mo", what: "Every issue with its fix for up to 5 sites, a check every week, and an email when something new shows up.", trust: "$29 a month. Cancel any time from your account." },
-    deployvet_scan_once: { name: "DeployVet Scan", price: "$7", what: "What the deeper check finds, with evidence and a fix, and fix prompts for your builder.", trust: "One-time $7. No subscription, nothing renews." },
+    deployvet_scan_once: { name: "DeployVet Scan", price: "$7", what: "What the deeper check finds, with evidence and a fix, and fix prompts for whoever looks after the site.", trust: "One-time $7. No subscription, nothing renews." },
     deployvet_fix_pack: { name: "DeployVet Fix it pack", price: "$10", what: "The full report with copyable fix prompts and 30 days of re-checks.", trust: "One-time $10. No subscription, nothing renews." },
   };
   const hostShow = (u) => String(u || "").replace(/^https?:\/\//i, "").replace(/\/.*$/, "");

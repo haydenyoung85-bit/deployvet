@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supabase RLS Check for AI-Built Apps | DeployVet</title>
-<meta name="description" content="How to check Supabase Row Level Security in apps built with Lovable, Bolt, Cursor or Replit. Find open tables and weak policies.">
+<title>Supabase Row-Level Security for a Business Site | DeployVet</title>
+<meta name="description" content="How to check Supabase Row Level Security on a business website. Find open tables and weak policies.">
 <link rel="canonical" href="https://deployvet.com/guides/supabase-rls-check-for-ai-apps.html">
-<meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
+<meta property="og:description" content="How to check Supabase Row Level Security on a business website. Find open tables and weak policies.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
-<meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,78 +19,7 @@
 <meta property="og:site_name" content="DeployVet">
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:url" content="https://deployvet.com/guides/supabase-rls-check-for-ai-apps.html">
-<meta property="og:title" content="Supabase RLS Check for AI-Built Apps | DeployVet">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "headline": "Supabase RLS check for AI-built apps",
-   "description": "How to check Supabase Row Level Security in apps built with Lovable, Bolt, Cursor or Replit. Find open tables and weak policies.",
-   "url": "https://deployvet.com/guides/supabase-rls-check-for-ai-apps.html",
-   "author": {
-    "@type": "Person",
-    "name": "Hayden Young"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "name": "DeployVet",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://deployvet.com/assets/logo-520.png"
-    }
-   }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What happens if RLS is off?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Anyone with your anon key can use the Supabase API to read, and maybe change, that table."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is RLS on enough?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. RLS on with no policies blocks everyone. RLS on with a loose policy can still let everyone in. The policies matter."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does the service_role key follow RLS?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. It skips RLS. Keep it on the server only."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can DeployVet test my RLS?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The Free check tests from the outside with your public key. The $7 Scan adds a read-only look at your Supabase project."
-     }
-    }
-   ]
-  }
- ]
-}
-</script>
-<style>
-.guide{max-width:760px}.guide h1{margin:0 0 18px}.guide h2{margin:48px 0 14px}
-.guide .answer{font-size:19px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
-.guide ol.do{padding-left:22px}.guide ol.do li{margin:0 0 14px}.guide code{font-family:var(--mono);font-size:.92em}
-.cta-box{margin:48px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
-.glist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
-.glist li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.glist h2,.glist h3{margin:0 0 6px;font-size:20px}
-</style>
+<meta property="og:title" content="Supabase Row-Level Security for a Business Site | DeployVet">
 </head>
 <body>
 <header class="nav">
@@ -113,33 +39,30 @@
 <main>
 <section class="sec"><div class="wrap guide">
 <p class="eyebrow"><a href="/guides/">Guides</a></p>
-<h1>Supabase RLS check for AI-built apps</h1>
-<p class="answer">To check Supabase RLS, make sure every table in the <code>public</code> schema has RLS turned on, then read each policy to see who it lets in. A table with RLS off can be read by anyone who has your public anon key, and that key is in your site's JS. AI tools often make tables quickly, so it is easy to miss one.</p>
+<h1>Supabase row-level security for a business site</h1>
+<p class="answer">To check Supabase RLS, make sure every table in the <code>public</code> schema has RLS turned on, then read each policy to see who it lets in. A table with RLS off can be read by anyone who has the public anon key, and that key is in the site's JavaScript. It is easy to miss one table.</p>
 <h2>Step-by-step checklist</h2>
-<ol class="do"><li>In the Supabase dashboard, open Table Editor. Any table marked as RLS disabled needs a fix.</li><li>Or run this in the SQL editor: <code>select tablename, rowsecurity from pg_tables where schemaname = 'public';</code></li><li>Turn RLS on where it is off: <code>alter table my_table enable row level security;</code></li><li>Read every policy. Watch for <code>using (true)</code> or policies for the <code>anon</code> role on private data.</li><li>For user data, limit rows to the owner, for example <code>using (auth.uid() = user_id)</code>.</li><li>Check insert and update policies too, with <code>with check</code>, so users cannot write rows as someone else.</li><li>Test with two accounts. One should not see the other's rows.</li><li>Check views and functions. Views and <code>security definer</code> functions can skip RLS if you are not careful.</li></ol>
+<ol class="do"><li>In the Supabase dashboard, open Table Editor. Any table marked as RLS disabled needs a fix.</li><li>Or run this in the SQL editor: <code>select tablename, rowsecurity from pg_tables where schemaname = 'public';</code></li><li>Turn RLS on where it is off: <code>alter table my_table enable row level security;</code></li><li>Read every policy. Watch for <code>using (true)</code> or policies for the <code>anon</code> role on private data.</li><li>For customer data, limit rows to the owner, for example <code>using (auth.uid() = user_id)</code>.</li><li>Check insert and update policies too, with <code>with check</code>, so users cannot write rows as someone else.</li><li>Test with two accounts. One should not see the other's rows.</li><li>Check views and functions. Views and <code>security definer</code> functions can skip RLS if you are not careful.</li></ol>
 <p>Supabase also has a Security Advisor in the dashboard. It flags tables without RLS. Run it after each big change.</p>
 <h2>FAQ</h2>
-<div class="faq"><details><summary>What happens if RLS is off?</summary><p>Anyone with your anon key can use the Supabase API to read, and maybe change, that table.</p></details><details><summary>Is RLS on enough?</summary><p>No. RLS on with no policies blocks everyone. RLS on with a loose policy can still let everyone in. The policies matter.</p></details><details><summary>Does the service_role key follow RLS?</summary><p>No. It skips RLS. Keep it on the server only.</p></details><details><summary>Can DeployVet test my RLS?</summary><p>The Free check tests from the outside with your public key. The $7 Scan adds a read-only look at your Supabase project.</p></details></div>
-<div class="cta-box"><h2>Check your app for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the worst issue with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
-<h2>More guides</h2><ul><li><a href="/guides/is-my-lovable-app-secure.html">Is my Lovable app secure?</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Bolt.new app security checklist</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/replit-app-security-before-launch.html">Replit app security before launch</a></li><li><a href="/guides/cursor-app-security.html">Security for apps built with Cursor</a></li></ul><p><a href="/guides/">All guides</a></p>
+<div class="faq"><details><summary>What happens if RLS is off?</summary><p>Anyone with the anon key can use the Supabase API to read, and maybe change, that table.</p></details><details><summary>Is RLS on enough?</summary><p>No. RLS on with no policies blocks everyone. RLS on with a loose policy can still let everyone in. The policies matter.</p></details><details><summary>Does the service_role key follow RLS?</summary><p>No. It skips RLS. Keep it on the server only.</p></details><details><summary>Can DeployVet test my RLS?</summary><p>The free check tests from the outside with the public key. The $7 Scan adds a read-only look at the Supabase project.</p></details></div>
+<div class="cta-box"><h2>Check your website for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the most important issue.</p><p>The <b>free check is $0</b>. If something is wrong, we can fix it for <b>$60 once</b>.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
+<h2>More guides</h2><ul><li><a href="/guides/is-my-lovable-app-secure.html">Can strangers read your website database?</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Website security checklist before launch</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/replit-app-security-before-launch.html">Before a business website goes live</a></li><li><a href="/guides/cursor-app-security.html">Keys, logins and access on a business site</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
-
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Refunds</a></li></ul></div>
     </nav>
   </div>
-  <p class="wrap small listed"><span>Listed on</span> <span class="lbadges"><a href="https://theaitoolsdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://theaitoolsdir.com/badge/deployvet.svg" alt="Featured on TheAIToolsDir" width="182" height="46"></a><a href="https://thesaasdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://thesaasdir.com/badge/deployvet.svg" alt="Featured on TheSaaSDir" width="182" height="46"></a><a class="fz" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge"></a></span> <a class="rw" href="https://launchfree.io/listings/deployvet.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a> <a href="https://twelve.tools/" rel="noopener" target="_blank">Twelve Tools</a> <a href="https://dang.ai/" rel="noopener" target="_blank">Dang.ai</a> <a href="https://www.toolpilot.ai/" rel="noopener" target="_blank">ToolPilot</a> <a href="https://saasvault.pro/" rel="noopener" target="_blank">SaaSVault</a></p>
   <p class="wrap small copy">© 2026 DeployVet</p>
 </footer>
 <script src="/config.js"></script>
 <script src="/nav.js" defer></script>
-<script src="/signup.js" defer></script>
 <script src="/track.js" defer></script>
 </body>
 </html>

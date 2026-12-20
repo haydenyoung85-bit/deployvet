@@ -25,7 +25,7 @@ fetch(F+"?action=r&t="+t).then(function(r){return r.json()}).then(function(d){
  var i=d.issue,host=d.url.replace(/^https?:\/\//,"");
  var h='<h1>'+e(host)+'</h1><div class="m">Checked '+e(new Date(d.scannedAt).toLocaleDateString())+(d.platform&&d.platform!="Unknown"?' · Built on '+e(d.platform):'')+'</div></div>';
  h+='<div class="c"><span class="sev '+e(i.severity)+'">'+e(i.severity)+'</span><h2>'+e(i.title)+'</h2><p>In plain English: '+e(i.plain)+'.</p>'+(i.location?'<div class="m">Where: '+e(i.location)+'</div>':'');
- h+='<h2>How to fix it</h2><p>'+e(i.fix)+'</p><h2>Or paste this into your AI builder</h2><pre id="p">'+e(i.prompt)+'</pre><button id="cp">Copy fix</button></div>';
+ h+='<h2>How to fix it</h2><p>'+e(i.fix)+'</p><h2>Fix steps for whoever looks after the site</h2><pre id="p">'+e(i.prompt)+'</pre><button id="cp">Copy fix</button></div>';
  if(d.locked>0){h+='<div class="c"><h2>'+d.locked+' more thing'+(d.locked>1?'s':'')+' we found</h2>';
   for(var k=0;k<Math.min(d.locked,4);k++)h+='<div class="lk"><b>'+e(d.lockedSev[k])+'</b> · Hidden issue title goes here and the fix</div>';
   h+='<a class="cta" href="/pricing.html#pro">Unlock every fix: $29/mo</a><div class="m" style="text-align:center;margin-top:6px">The fix above is free. No signup needed.</div>';}

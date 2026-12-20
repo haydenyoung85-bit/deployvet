@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Replit App Security Before Launch: A Checklist | DeployVet</title>
-<meta name="description" content="Launching an app built on Replit? Check Secrets, database access, open routes and public code before real users arrive.">
+<title>Before a Business Website Goes Live | DeployVet</title>
+<meta name="description" content="Before a business website goes live, check secrets, database access, open pages and public code.">
 <link rel="canonical" href="https://deployvet.com/guides/replit-app-security-before-launch.html">
-<meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
+<meta property="og:description" content="Before a business website goes live, check secrets, database access, open pages and public code.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
-<meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#f3eee4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,78 +19,7 @@
 <meta property="og:site_name" content="DeployVet">
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:url" content="https://deployvet.com/guides/replit-app-security-before-launch.html">
-<meta property="og:title" content="Replit App Security Before Launch: A Checklist | DeployVet">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "headline": "Replit app security before launch",
-   "description": "Launching an app built on Replit? Check Secrets, database access, open routes and public code before real users arrive.",
-   "url": "https://deployvet.com/guides/replit-app-security-before-launch.html",
-   "author": {
-    "@type": "Person",
-    "name": "Hayden Young"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "name": "DeployVet",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://deployvet.com/assets/logo-520.png"
-    }
-   }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Are Replit Secrets safe?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "They keep keys out of your code. They do not help if your code sends the value to the browser."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "My Repl was public with a key in it. What now?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Rotate the key in that service right away. Then move it into Secrets."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does Replit Agent add login checks for me?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sometimes. Do not count on it. Test each route while logged out."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can DeployVet scan a Replit app?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. Give us your deployed URL and prove you own it. The Free check is $0."
-     }
-    }
-   ]
-  }
- ]
-}
-</script>
-<style>
-.guide{max-width:760px}.guide h1{margin:0 0 18px}.guide h2{margin:48px 0 14px}
-.guide .answer{font-size:19px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
-.guide ol.do{padding-left:22px}.guide ol.do li{margin:0 0 14px}.guide code{font-family:var(--mono);font-size:.92em}
-.cta-box{margin:48px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
-.glist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
-.glist li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.glist h2,.glist h3{margin:0 0 6px;font-size:20px}
-</style>
+<meta property="og:title" content="Before a Business Website Goes Live | DeployVet">
 </head>
 <body>
 <header class="nav">
@@ -113,33 +39,29 @@
 <main>
 <section class="sec"><div class="wrap guide">
 <p class="eyebrow"><a href="/guides/">Guides</a></p>
-<h1>Replit app security before launch</h1>
-<p class="answer">Before you launch a Replit app, put every key in Replit Secrets, make sure no key is sent to the browser, lock down your admin and API routes, and check who can see your code. Replit runs your server for you, which helps, but it cannot know which pages should be private.</p>
+<h1>Before a business website goes live</h1>
+<p class="answer">Before customers use the site, put every key in a private store, make sure no key is sent to the browser, lock down admin and API pages, and check who can see the code. Hosting can run the server for you. It cannot know which pages should stay private.</p>
 <h2>Step-by-step checklist</h2>
-<ol class="do"><li>Move every key and password into Replit Secrets. Do not write them in code files.</li><li>Check if your Repl is public. If it is, anyone can read the code. Make sure no secret was ever in it, and rotate any that were.</li><li>Make sure your server never sends secret values to the page, even in error messages.</li><li>Log out and visit every admin and API route. Each should ask for login.</li><li>Check that each API route also checks who the user is, not only that they are logged in.</li><li>Turn off debug mode and detailed error pages in your deployed app.</li><li>If your database is reachable from the internet, use a strong password and limit access.</li><li>Test your deployed URL, not only the preview. Settings can differ.</li></ol>
-
+<ol class="do"><li>Move every key and password into the host's secret store. Do not write them in public files.</li><li>If the project is public, make sure no secret was ever in it, and rotate any that were.</li><li>Make sure the server never sends secret values to the page, even in error messages.</li><li>Log out and visit every admin and API page. Each should ask for a login.</li><li>Check that each API route also checks who the user is, not only that they are logged in.</li><li>Turn off debug mode and detailed error pages on the live site.</li><li>If the database is reachable from the internet, use a strong password and limit access.</li><li>Test the live address, not only a preview. Settings can differ.</li></ol>
 <h2>FAQ</h2>
-<div class="faq"><details><summary>Are Replit Secrets safe?</summary><p>They keep keys out of your code. They do not help if your code sends the value to the browser.</p></details><details><summary>My Repl was public with a key in it. What now?</summary><p>Rotate the key in that service right away. Then move it into Secrets.</p></details><details><summary>Does Replit Agent add login checks for me?</summary><p>Sometimes. Do not count on it. Test each route while logged out.</p></details><details><summary>Can DeployVet scan a Replit app?</summary><p>Yes. Give us your deployed URL and prove you own it. The Free check is $0.</p></details></div>
-<div class="cta-box"><h2>Check your app for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the worst issue with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
-<h2>More guides</h2><ul><li><a href="/guides/is-my-lovable-app-secure.html">Is my Lovable app secure?</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Bolt.new app security checklist</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/cursor-app-security.html">Security for apps built with Cursor</a></li></ul><p><a href="/guides/">All guides</a></p>
+<div class="faq"><details><summary>Are host secrets enough?</summary><p>They keep keys out of the code. They do not help if the code sends the value to the browser.</p></details><details><summary>A key was in a public project. What now?</summary><p>Rotate the key in that service right away. Then move the new key into the secret store.</p></details><details><summary>Can DeployVet check the live site?</summary><p>Yes. Give us the public address. The free check is $0. Only check a site you own or look after.</p></details></div>
+<div class="cta-box"><h2>Check your website for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the most important issue.</p><p>The <b>free check is $0</b>. If something is wrong, we can fix it for <b>$60 once</b>.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
+<h2>More guides</h2><ul><li><a href="/guides/is-my-lovable-app-secure.html">Can strangers read your website database?</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Website security checklist before launch</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/cursor-app-security.html">Keys, logins and access on a business site</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
-
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Refunds</a></li></ul></div>
     </nav>
   </div>
-  <p class="wrap small listed"><span>Listed on</span> <span class="lbadges"><a href="https://theaitoolsdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://theaitoolsdir.com/badge/deployvet.svg" alt="Featured on TheAIToolsDir" width="182" height="46"></a><a href="https://thesaasdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://thesaasdir.com/badge/deployvet.svg" alt="Featured on TheSaaSDir" width="182" height="46"></a><a class="fz" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge"></a></span> <a class="rw" href="https://launchfree.io/listings/deployvet.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a> <a href="https://twelve.tools/" rel="noopener" target="_blank">Twelve Tools</a> <a href="https://dang.ai/" rel="noopener" target="_blank">Dang.ai</a> <a href="https://www.toolpilot.ai/" rel="noopener" target="_blank">ToolPilot</a> <a href="https://saasvault.pro/" rel="noopener" target="_blank">SaaSVault</a></p>
   <p class="wrap small copy">© 2026 DeployVet</p>
 </footer>
 <script src="/config.js"></script>
 <script src="/nav.js" defer></script>
-<script src="/signup.js" defer></script>
 <script src="/track.js" defer></script>
 </body>
 </html>
