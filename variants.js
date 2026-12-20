@@ -1,17 +1,17 @@
 // Headline + sub line per traffic source. Small lookup; unknown or missing source keeps the page's own text.
 // Also remembers utm_source / utm_campaign for the session and carries them on internal links, so events and checkout keep them.
 (function () {
-  var HOME = ["Website security and bug check", "Enter your site's address. In under a minute you get a score, your most important issue and how to fix it. Free, no signup, no card."];
-  var HOMEC = ["Check a client site before you hand it over", "Enter the site's address. You get a score, the most important issue and how to fix it in under a minute. Free, no signup, no card."];
-  var HOMET = ["Outside-in website security and bug check", "Enter a public URL. You get a score and the fix for the top issue. It is not a pentest: it checks common, known problems such as exposed keys, open database tables and public config files."];
-  var AG = ["Check each client site before handoff", "A free outside check per site, plus a $39 Launch Pack for launch copy: landing-page rewrite, social posts and a launch email, written with AI and delivered in 48 hours with one revision. Not a security service."];
-  var BU = ["Check a live site, then fix it for $10", "The free check shows your score and top issue with the fix. The $10 Fix it pack lists every issue with fix steps and prompts you can paste into your builder. One payment, no subscription."];
+  var HOME = ["Is your business website leaking?", "Paste your link. Free 10-second check. We look at what a stranger can already see."];
+  var HOMEC = ["Check a client website before you hand it over", "Enter the site's address. You get a score, the most important issue and how to fix it. Free, no signup, no card."];
+  var HOMET = ["Outside-in website security check for businesses", "Enter a public URL. You get a score and the most important issue. It is not a pentest: it checks common, known problems such as exposed keys, open database tables and public config files."];
+  var AG = ["Check each client website before handoff", "A free outside check per site, plus a $39 Launch Pack for launch copy: landing-page rewrite, social posts and a launch email, delivered in 48 hours with one revision. Not a security service."];
+  var BU = ["Check a live business website", "The free check shows your score and top issue. If something is wrong, we can fix it for $60 once. Nothing renews."];
   var V = {
-    home: { reddit: HOMEC, groups: HOMEC, indiehackers: HOME, x: HOME, devto: HOMET, hashnode: HOMET, hn: HOMET },
-    builders: { reddit: BU, devto: BU, hashnode: BU, hn: BU, x: BU, indiehackers: BU, groups: BU },
-    agencies: { reddit: AG, devto: AG, hashnode: AG, hn: AG, x: AG, indiehackers: AG, groups: AG }
+    home: { reddit: HOMEC, groups: HOMEC, x: HOME, hn: HOMET },
+    builders: { reddit: BU, x: BU, hn: BU, groups: BU },
+    agencies: { reddit: AG, x: AG, hn: AG, groups: AG }
   };
-  var ALIAS = { twitter: "x", "x.com": "x", hackernews: "hn", "news.ycombinator.com": "hn", ycombinator: "hn", "dev.to": "devto", dev: "devto", ih: "indiehackers", "indie-hackers": "indiehackers", group: "groups", facebook: "groups", "facebook-groups": "groups", fb: "groups" };
+  var ALIAS = { twitter: "x", "x.com": "x", hackernews: "hn", "news.ycombinator.com": "hn", ycombinator: "hn", group: "groups", facebook: "groups", "facebook-groups": "groups", fb: "groups" };
   var q = new URLSearchParams(location.search), s, c;
   try {
     if (q.get("utm_source")) sessionStorage.setItem("dv_src", q.get("utm_source"));

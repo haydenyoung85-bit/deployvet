@@ -9,15 +9,15 @@
 <meta property="og:description" content="A made-up example of a DeployVet paid report: score, grade, findings with severity, evidence and fixes.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
+<meta name="twitter:image:alt" content="DeployVet: website security check for businesses">
 <title>Sample report | DeployVet</title>
 <meta name="description" content="A sample DeployVet paid report on a made-up app, so you can see the format before you buy.">
 
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#12151a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -43,18 +43,16 @@
 <h1>Sample report: example-bakery.com</h1>
 <p class="notice"><b>This is a made-up example.</b> The site (<code>example-bakery.com</code>) is not a real customer and the results are invented. The layout and the kind of fixes are real. Your report lists your own findings.</p>
 <div class="sr-sum"><div><span class="small">Score</span><b>41 / 100</b></div><div><span class="small">Grade</span><b>F</b></div><div><span class="small">Findings</span><b>3</b></div><div><span class="small">Highest severity</span><b>Critical</b></div></div>
-<p class="small">Fix prompts are written for <b>Lovable</b> in this example. You pick your builder at checkout (Lovable, Bolt, Replit, Cursor, v0, Bubble or other).</p>
+<p class="small">The fix steps below are written for whoever looks after the site. You can pick the platform at checkout (WordPress, Shopify, Squarespace, Wix, Webflow, custom-built or other).</p>
 <h2>Findings</h2>
 <div class="box finding"><p><span class="sev critical">critical</span> <b>/.env file is publicly downloadable</b></p>
 <p class="small"><b>Proof:</b> Your environment file (often containing secrets) can be downloaded. · <code>https://example-bakery.com/.env</code></p>
 <p class="small"><b>Fix:</b> Remove the file from the public folder, then rotate every key that was in it.</p>
-<p class="small"><b>Fix prompt for your builder</b></p><pre class="fix-t">Paste this into the Lovable chat:
-"Security fix needed: /.env file is publicly downloadable (found at https://example-bakery.com/.env). Remove the file from the public folder, then rotate every key that was in it. Do not change unrelated features. After the change, explain what you changed and confirm no secret keys remain in frontend code or VITE_/NEXT_PUBLIC_ variables."</pre></div>
+<p class="small"><b>Fix steps for whoever looks after the site</b></p><pre class="fix-t">Remove the public /.env file, then rotate every key that was in it. Do not change unrelated features. After the change, confirm no secret keys remain in the public pages.</pre></div>
 <div class="box finding"><p><span class="sev high">high</span> <b>Table "orders" is readable by anyone</b></p>
 <p class="small"><b>Proof:</b> Anonymous read returned data. Columns: id, email, total (looks like personal data). Row contents were not stored. · <code>https://xxxx.supabase.co/rest/v1/orders</code></p>
 <p class="small"><b>Fix:</b> Enable Row Level Security on this table and add policies so users can only read their own rows.</p>
-<p class="small"><b>Fix prompt for your builder</b></p><pre class="fix-t">Paste this into the Lovable chat:
-"Security fix needed: Table "orders" is readable by anyone (found at https://xxxx.supabase.co/rest/v1/orders). Enable Row Level Security on this table and add policies so users can only read their own rows. Do not change unrelated features. After the change, explain what you changed and confirm no secret keys remain in frontend code or VITE_/NEXT_PUBLIC_ variables."</pre></div>
+<p class="small"><b>Fix steps for whoever looks after the site</b></p><pre class="fix-t">Enable Row Level Security on the orders table and add policies so customers can only read their own rows. Do not change unrelated features.</pre></div>
 <div class="box finding"><p><span class="sev med">medium</span> <b>No Content-Security-Policy</b></p>
 <p class="small"><b>Proof:</b> Response is missing the content-security-policy header. · <code>https://example-bakery.com</code></p>
 <p class="small"><b>Fix:</b> Add a Content-Security-Policy header (start with <code>default-src 'self'</code> and allow only the domains you use).</p></div>
@@ -63,7 +61,7 @@
 </article></main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>

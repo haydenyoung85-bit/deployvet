@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is My Lovable App Secure? A Plain Checklist | DeployVet</title>
-<meta name="description" content="Is your Lovable app safe to launch? Check Supabase Row Level Security, leaked keys and open pages with this step-by-step list.">
+<title>Can Strangers Read Your Website Database? | DeployVet</title>
+<meta name="description" content="If your business website uses Supabase, check Row Level Security, leaked keys and open pages before customers sign up.">
 <link rel="canonical" href="https://deployvet.com/guides/is-my-lovable-app-secure.html">
-<meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
+<meta property="og:description" content="If your business website uses Supabase, check Row Level Security, leaked keys and open pages before customers sign up.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
+<meta name="twitter:description" content="If your business website uses Supabase, check Row Level Security, leaked keys and open pages before customers sign up.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="theme-color" content="#12151a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,86 +21,10 @@
 <meta property="og:site_name" content="DeployVet">
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:url" content="https://deployvet.com/guides/is-my-lovable-app-secure.html">
-<meta property="og:title" content="Is My Lovable App Secure? A Plain Checklist | DeployVet">
+<meta property="og:title" content="Can Strangers Read Your Website Database? | DeployVet">
 <script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Article",
-   "headline": "Is my Lovable app secure?",
-   "description": "Is your Lovable app safe to launch? Check Supabase Row Level Security, leaked keys and open pages with this step-by-step list.",
-   "url": "https://deployvet.com/guides/is-my-lovable-app-secure.html",
-   "author": {
-    "@type": "Person",
-    "name": "Hayden Young"
-   },
-   "publisher": {
-    "@type": "Organization",
-    "name": "DeployVet",
-    "logo": {
-     "@type": "ImageObject",
-     "url": "https://deployvet.com/assets/logo-520.png"
-    }
-   }
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Is the Supabase anon key in my Lovable app a leak?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. The anon key is meant to be public. It is only safe if RLS is on and your policies are tight."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is Row Level Security?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "RLS is a Postgres feature. It decides which rows each user can read or change. Without it, the public key can reach the whole table."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does Lovable turn on RLS for me?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It often adds RLS and policies, but you should not assume they are right. Check every table yourself."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can DeployVet check my Lovable app?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes. The Free check scans your live site from the outside. The $7 Scan can also read your Supabase project with read-only access."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is a clean report a promise my app is safe?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. It means we did not find the issues we look for. It is not a penetration test."
-     }
-    }
-   ]
-  }
- ]
-}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Can strangers read your website database?","description":"If your business website uses Supabase, check Row Level Security, leaked keys and open pages before customers sign up.","url":"https://deployvet.com/guides/is-my-lovable-app-secure.html","author":{"@type":"Person","name":"Hayden Young"},"publisher":{"@type":"Organization","name":"DeployVet","logo":{"@type":"ImageObject","url":"https://deployvet.com/assets/logo-520.png"}}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the Supabase anon key on my website a leak?","acceptedAnswer":{"@type":"Answer","text":"No. The anon key is meant to be public. It is only safe if RLS is on and your policies are tight."}},{"@type":"Question","name":"What is Row Level Security?","acceptedAnswer":{"@type":"Answer","text":"RLS is a Postgres feature. It decides which rows each user can read or change. Without it, the public key can reach the whole table."}},{"@type":"Question","name":"Can DeployVet check my business website?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free check scans your live site from the outside. The $7 Scan can also read your Supabase project with read-only access."}}]}]}
 </script>
-<style>
-.guide{max-width:760px}.guide h1{margin:0 0 18px}.guide h2{margin:48px 0 14px}
-.guide .answer{font-size:19px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
-.guide ol.do{padding-left:22px}.guide ol.do li{margin:0 0 14px}.guide code{font-family:var(--mono);font-size:.92em}
-.cta-box{margin:48px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px}
-.glist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
-.glist li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.glist h2,.glist h3{margin:0 0 6px;font-size:20px}
-</style>
 </head>
 <body>
 <header class="nav">
@@ -121,33 +44,30 @@
 <main>
 <section class="sec"><div class="wrap guide">
 <p class="eyebrow"><a href="/guides/">Guides</a></p>
-<h1>Is my Lovable app secure?</h1>
-<p class="answer">Not by default, and not for sure. Lovable builds a working app fast, but it does not promise your data is locked down. The biggest risk is your Supabase database. If Row Level Security (RLS) is off or too loose, anyone with your public key can read or change rows. Check RLS, keys and login rules before real users sign up.</p>
+<h1>Can strangers read your website database?</h1>
+<p class="answer">If your business website stores customer orders, bookings or accounts in Supabase, the biggest risk is an open table. If Row Level Security (RLS) is off or too loose, anyone with the public key can read or change rows. Check RLS, keys and login rules before real customers sign up.</p>
 <h2>Step-by-step checklist</h2>
-<ol class="do"><li>Open your Supabase project. Go to the table list and confirm RLS is on for every table in the <code>public</code> schema.</li><li>Read each policy. A policy like <code>using (true)</code> lets anyone in. Most user data should use a rule like <code>auth.uid() = user_id</code>.</li><li>Search your code for <code>service_role</code>. That key skips RLS. It must never be in the frontend.</li><li>Look at your built JS in the browser (DevTools, Sources tab). Make sure no secret keys show up there. The Supabase anon key is fine to be public.</li><li>Log out and visit admin or account pages by URL. They should not load real data.</li><li>Make a second test account. Try to see or edit the first account's data. You should not be able to.</li><li>Check Supabase Storage buckets. Private files should not sit in a public bucket.</li><li>Turn on email confirmation and check your auth settings in Supabase.</li></ol>
-<p>Lovable also has a built-in security scan. Use it, but treat it as one check, not proof.</p>
+<ol class="do"><li>Open the Supabase project. Confirm RLS is on for every table in the <code>public</code> schema.</li><li>Read each policy. A policy like <code>using (true)</code> lets anyone in. Most customer data should use a rule like <code>auth.uid() = user_id</code>.</li><li>Search the site code for <code>service_role</code>. That key skips RLS. It must never be in the public pages.</li><li>Look at the live JavaScript in the browser. Secret keys should not appear there. The Supabase anon key is fine to be public.</li><li>Log out and visit admin or account pages by URL. They should not load real data.</li><li>Make a second test account. Try to see or edit the first account's data. You should not be able to.</li><li>Check Storage buckets. Private files should not sit in a public bucket.</li><li>Turn on email confirmation and review the auth settings.</li></ol>
+<p>A built-in scan from your host or database tool is useful. Treat it as one check, not proof.</p>
 <h2>FAQ</h2>
-<div class="faq"><details><summary>Is the Supabase anon key in my Lovable app a leak?</summary><p>No. The anon key is meant to be public. It is only safe if RLS is on and your policies are tight.</p></details><details><summary>What is Row Level Security?</summary><p>RLS is a Postgres feature. It decides which rows each user can read or change. Without it, the public key can reach the whole table.</p></details><details><summary>Does Lovable turn on RLS for me?</summary><p>It often adds RLS and policies, but you should not assume they are right. Check every table yourself.</p></details><details><summary>Can DeployVet check my Lovable app?</summary><p>Yes. The Free check scans your live site from the outside. The $7 Scan can also read your Supabase project with read-only access.</p></details><details><summary>Is a clean report a promise my app is safe?</summary><p>No. It means we did not find the issues we look for. It is not a penetration test.</p></details></div>
-<div class="cta-box"><h2>Check your app for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the worst issue with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
-<h2>More guides</h2><ul><li><a href="/guides/bolt-new-app-security-checklist.html">Bolt.new app security checklist</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/replit-app-security-before-launch.html">Replit app security before launch</a></li><li><a href="/guides/cursor-app-security.html">Security for apps built with Cursor</a></li></ul><p><a href="/guides/">All guides</a></p>
+<div class="faq"><details><summary>Is the Supabase anon key on my website a leak?</summary><p>No. The anon key is meant to be public. It is only safe if RLS is on and your policies are tight.</p></details><details><summary>What is Row Level Security?</summary><p>RLS is a Postgres feature. It decides which rows each user can read or change. Without it, the public key can reach the whole table.</p></details><details><summary>Can DeployVet check my business website?</summary><p>Yes. The free check scans your live site from the outside. The $7 Scan can also read a Supabase project with read-only access.</p></details><details><summary>Is a clean report a promise the site is safe?</summary><p>No. It means we did not find the issues we look for. It is not a penetration test.</p></details></div>
+<div class="cta-box"><h2>Check your website for free</h2><p>DeployVet scans your live site from the outside, like a stranger would. You get a score and the most important issue.</p><p>The <b>free check is $0</b>. If something is wrong, we can fix it for <b>$60 once</b>. Fixed within 48 hours or your money back.</p><p><a href="/#check" class="btn">Run the free check</a></p></div>
+<h2>More guides</h2><ul><li><a href="/guides/bolt-new-app-security-checklist.html">Website security checklist before launch</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a></li><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/replit-app-security-before-launch.html">Before a business website goes live</a></li><li><a href="/guides/cursor-app-security.html">Keys, logins and access on a business site</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
-
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/refunds.html">Refunds</a></li></ul></div>
     </nav>
   </div>
-  <p class="wrap small listed"><span>Listed on</span> <span class="lbadges"><a href="https://theaitoolsdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://theaitoolsdir.com/badge/deployvet.svg" alt="Featured on TheAIToolsDir" width="182" height="46"></a><a href="https://thesaasdir.com/product/deployvet?ref=badge" rel="dofollow" target="_blank"><img src="https://thesaasdir.com/badge/deployvet.svg" alt="Featured on TheSaaSDir" width="182" height="46"></a><a class="fz" href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Fazier badge"></a></span> <a class="rw" href="https://launchfree.io/listings/deployvet.html" target="_blank" rel="noopener"><img src="https://launchfree.io/badge-dark.svg" alt="Listed on The Runway - LaunchFree.io" width="250" height="56" /></a> <a href="https://twelve.tools/" rel="noopener" target="_blank">Twelve Tools</a> <a href="https://dang.ai/" rel="noopener" target="_blank">Dang.ai</a> <a href="https://www.toolpilot.ai/" rel="noopener" target="_blank">ToolPilot</a> <a href="https://saasvault.pro/" rel="noopener" target="_blank">SaaSVault</a></p>
   <p class="wrap small copy">© 2026 DeployVet</p>
 </footer>
 <script src="/config.js"></script>
 <script src="/nav.js" defer></script>
-<script src="/signup.js" defer></script>
 <script src="/track.js" defer></script>
 </body>
 </html>

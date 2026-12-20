@@ -22,7 +22,7 @@
       return "<div class='box finding' data-i='" + i + "'><p><span class='sev " + sevCls(x.severity) + "'>" + esc(x.severity) + "</span> <b>" + esc(x.title) + "</b></p>" +
         "<p class='small'><b>Proof:</b> " + esc(x.detail) + (x.location ? " · <code>" + esc(x.location) + "</code>" : "") + "</p>" +
         "<p class='small'><b>Fix:</b> " + esc(x.fix) + "</p>" +
-        (p ? "<p class='small'><b>Fix prompt for your builder</b> <button type='button' class='btn btn-sm btn-line no-print' data-copy='" + i + "'>Copy prompt</button></p><pre class='fix-t'>" + esc(p) + "</pre>" : "") +
+        (p ? "<p class='small'><b>Fix prompt for whoever looks after the site</b> <button type='button' class='btn btn-sm btn-line no-print' data-copy='" + i + "'>Copy prompt</button></p><pre class='fix-t'>" + esc(p) + "</pre>" : "") +
         (F.recheck && /^https?:/.test(x.location || "") && x.category !== "seo" ? "<p class='no-print'><button type='button' class='btn btn-sm btn-y' data-recheck='" + i + "'>" + (x.fixed_at ? "✓ Fixed. Re-check again" : "Did I fix it?") + "</button></p>" : "") +
         "<div class='slot' id='slot-" + i + "' aria-live='polite'>" + (x.fixed_at ? "<p class='notice ok'>✓ fixed " + esc(new Date(x.fixed_at).toLocaleString()) + "</p>" : "") + "</div></div>";
     }).join("") +
@@ -63,7 +63,7 @@
 
   if (F.preview) {
     const sec = document.createElement("section"); sec.className = "box no-print"; sec.id = "preview"; extra.prepend(sec);
-    sec.innerHTML = "<h2>Check a preview before shipping</h2><p class='small'>Paste a preview URL (Vercel, Netlify, Cloudflare Pages, Lovable, Replit, v0…) or a staging subdomain. 10-second check for leaked keys, open files, open tables and missing headers.</p>" +
+    sec.innerHTML = "<h2>Check a preview before it goes live</h2><p class='small'>Paste a preview or staging address for the business website. 10-second check for leaked keys, open files, open tables and missing headers.</p>" +
       "<form id='pv-f'><label for='pv-u'>Preview URL</label><input id='pv-u' required placeholder='https://my-app-git-feature.vercel.app'> <button class='btn btn-sm' type='submit'>Check it</button></form><div id='pv-out' aria-live='polite'></div>";
     document.getElementById("pv-f").addEventListener("submit", async (e) => {
       e.preventDefault(); const out = document.getElementById("pv-out"), btn = e.target.querySelector("button");

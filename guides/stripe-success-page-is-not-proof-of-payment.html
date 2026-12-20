@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stripe Success Page Is Not Proof of Payment (and How to Fix It) | DeployVet</title>
-<meta name="description" content="Many AI-built apps unlock paid features when someone opens /success. Here is how to test yours and move the check to a signed Stripe webhook.">
+<meta name="description" content="Many business websites unlock paid features when someone opens /success. Here is how to test yours and move the check to a signed Stripe webhook.">
 <link rel="canonical" href="https://deployvet.com/guides/stripe-success-page-is-not-proof-of-payment.html">
 <meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="twitter:image:alt" content="DeployVet: website security check for businesses">
+<meta name="theme-color" content="#12151a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -30,7 +30,7 @@
   {
    "@type": "Article",
    "headline": "Stripe success page is not proof of payment",
-   "description": "Many AI-built apps unlock paid features when someone opens /success. Here is how to test yours and move the check to a signed Stripe webhook.",
+   "description": "Many business websites unlock paid features when someone opens /success. Here is how to test yours and move the check to a signed Stripe webhook.",
    "url": "https://deployvet.com/guides/stripe-success-page-is-not-proof-of-payment.html",
    "author": {
     "@type": "Person",
@@ -107,10 +107,10 @@
 <section class="sec"><div class="wrap guide">
 <p class="eyebrow"><a href="/guides/">Guides</a></p>
 <h1>Stripe success page is not proof of payment</h1>
-<p class="answer">If your app unlocks paid features because someone reached the success page, anyone can type that address and get the features for free. A payment is real only when your server receives a signed message from Stripe (a webhook) and marks the order paid. The success page should only read that status.</p>
+<p class="answer">If your site unlocks paid features because someone reached the success page, anyone can type that address and get the features for free. A payment is real only when your server receives a signed message from Stripe (a webhook) and marks the order paid. The success page should only read that status.</p>
 <h2>The problem</h2>
-<p>You asked your AI builder to add Stripe. You paid with a test card, landed on <code>/success</code>, and the app unlocked the paid features. It looks finished.</p>
-<p>Many AI-built apps do exactly that: they unlock things because the success page loaded. Anyone can type <code>/success</code> into the address bar. Stripe's documentation also says you cannot rely on the landing page alone, because a customer can pay and lose their connection before the page loads. Webhooks are required for fulfilment. So the success page can unlock things for people who did not pay, and miss people who did.</p>
+<p>Someone added Stripe to the site. You paid with a test card, landed on <code>/success</code>, and the site unlocked the paid features. It looks finished.</p>
+<p>Many business websites do exactly that: they unlock things because the success page loaded. Anyone can type <code>/success</code> into the address bar. Stripe's documentation also says you cannot rely on the landing page alone, because a customer can pay and lose their connection before the page loads. Webhooks are required for fulfilment. So the success page can unlock things for people who did not pay, and miss people who did.</p>
 <h2>The 30-second test</h2>
 <ol>
 <li>Sign in as a free user, or open a private window.</li>
@@ -146,16 +146,16 @@ const event = await stripe.webhooks.constructEventAsync(
 <h3>4. Make it safe to run twice</h3>
 <p>Stripe can send the same event more than once. Save the Checkout Session ID with the order and skip it if you already fulfilled it.</p>
 <h3>5. Lock the "paid" columns</h3>
-<p>If a table has <code>is_paid</code>, <code>plan</code> or <code>credits</code>, users must not be able to update those columns. With Supabase Row Level Security, do not give users an UPDATE policy that covers them. Only the webhook, using the secret key on the server, should change them. See <a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a>.</p>
+<p>If a table has <code>is_paid</code>, <code>plan</code> or <code>credits</code>, users must not be able to update those columns. With Supabase Row Level Security, do not give users an UPDATE policy that covers them. Only the webhook, using the secret key on the server, should change them. See <a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a>.</p>
 <h3>6. Keep secret keys out of the frontend</h3>
 <p>Your Stripe secret key (<code>sk_live_...</code>) and webhook secret belong in server-side environment variables, never in <code>VITE_</code> or <code>NEXT_PUBLIC_</code> variables. The publishable key (<code>pk_...</code>) is the only Stripe key the browser should see. See <a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a>.</p>
 <h3>7. Turn the success page into a thank-you page</h3>
 <p>It can show a spinner and read the order status from your database. It should never write "paid" anywhere.</p>
-<h2>A prompt you can paste into your builder</h2>
+<h2>Fix steps for whoever looks after the site</h2>
 <blockquote>
 <p>Do not mark orders or plans as paid from the success page. Create a Supabase Edge Function that receives Stripe webhooks, verifies the Stripe-Signature header with constructEventAsync on the raw body, handles checkout.session.completed and checkout.session.async_payment_succeeded, checks payment_status, and updates the order using the server-side key. Skip sessions that were already fulfilled. Make sure users cannot update is_paid, plan or credits through RLS. Show me the changes before applying them.</p>
 </blockquote>
-<p>Read what it changes before you accept it. AI tools sometimes fix an error by turning a check off.</p>
+<p>Read what it changes before you accept it. A rushed fix sometimes turns a check off.</p>
 <h2>Quick checklist</h2>
 <ul>
 <li>Typing <code>/success</code> by hand unlocks nothing.</li>
@@ -166,17 +166,17 @@ const event = await stripe.webhooks.constructEventAsync(
 <li>No <code>sk_</code> key or <code>whsec_</code> secret appears in frontend code.</li>
 <li>Live mode has its own webhook endpoint and secret. Test-mode ones do not carry over.</li>
 </ul>
-<h2>How DeployVet fits</h2><p>DeployVet does not test payment flows or log in to your app, so it cannot tell you whether your success page is safe. That needs the manual test above. What the free check can do is look for Stripe secret keys in your public JavaScript and files, which is the mistake in step 6.</p>
+<h2>How DeployVet fits</h2><p>DeployVet does not test payment flows or log in to your site, so it cannot tell you whether your success page is safe. That needs the manual test above. What the free check can do is look for Stripe secret keys in your public JavaScript and files, which is the mistake in step 6.</p>
 <h2>FAQ</h2>
 <div class="faq"><details><summary>Is the Stripe publishable key safe to show?</summary><p>Yes. pk_ keys are meant for the browser. The sk_ secret key is not.</p></details><details><summary>Can I just check session_id on the success page?</summary><p>Only if your server looks that session up with Stripe and checks it. Even then you still need the webhook, because some customers never reach the page.</p></details><details><summary>Does DeployVet test my payments?</summary><p>No. It checks your public site from the outside, for things like keys in your JavaScript and exposed files. It does not test checkout or webhook logic.</p></details></div>
 <div class="cta-box"><h2>Check your site for free</h2><p>DeployVet checks your live site from the outside, like a stranger would. You get a score out of 100 and the most important finding with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div><p class="note">DeployVet is an outside-in check, not an audit, a penetration test or a certification. It sees only what a stranger can reach from the public internet, and a clean result is not a guarantee. Only check sites you own or have permission to check. See the <a href="/methodology.html">methodology</a> for what is and is not checked.</p>
-<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase RLS check for AI-built apps</a></li><li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed: what to do</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Bolt.new app security checklist</a></li></ul><p><a href="/guides/">All guides</a></p>
+<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-rls-check-for-ai-apps.html">Supabase row-level security for a business site</a></li><li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed: what to do</a></li><li><a href="/guides/bolt-new-app-security-checklist.html">Website security checklist before launch</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>

@@ -9,12 +9,12 @@
 <meta property="og:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta property="og:image" content="https://deployvet.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DeployVet: website security and bug check">
+<meta property="og:image:alt" content="DeployVet: website security check for businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:description" content="Free outside-in website security and bug check. A score, your most important issue and how to fix it.">
 <meta name="twitter:image" content="https://deployvet.com/assets/og.png">
-<meta name="twitter:image:alt" content="DeployVet: website security and bug check">
-<meta name="theme-color" content="#0b2545">
+<meta name="twitter:image:alt" content="DeployVet: website security check for businesses">
+<meta name="theme-color" content="#12151a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -152,7 +152,7 @@
 <p>Keys are the part to be careful with. A secret that your code uses in the browser is already in the bundle, and the map is not the only way it leaks. But a map can contain hard-coded values and comments that never reached the bundle. If you find a secret in a map, rotate it. See <a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a>.</p>
 <h2>How to fix it</h2>
 <p>The aim is simple: do not publish <code>.map</code> files for production. Then redeploy and check again.</p>
-<h3>Vite (including many Lovable and Bolt projects)</h3>
+<h3>Vite</h3>
 <p>Vite does not generate maps by default, so someone or something turned them on. In <code>vite.config.ts</code>:</p>
 <pre><code class="language-ts">export default defineConfig({
   build: { sourcemap: false },
@@ -192,13 +192,13 @@
 <h2>FAQ</h2>
 <div class="faq"><details><summary>Is a public source map a security hole?</summary><p>It is an exposure, not a break-in. Your minified code is already public, but a map makes it much easier to read and search, and may include comments and files that are not in the bundle. We rate it medium.</p></details><details><summary>Do hidden source maps fix it?</summary><p>Only if you do not publish the map files. Hidden maps remove the comment from your JavaScript, but a map file in your public folder can still be requested by anyone who guesses the address.</p></details><details><summary>Will turning source maps off break my site?</summary><p>No. Maps are only used for debugging. Your site runs the same without them.</p></details><details><summary>Can I keep maps for error tracking?</summary><p>Yes. Upload the maps to your error-tracking tool during the build, and do not publish them with the site.</p></details><details><summary>Does DeployVet check for source maps?</summary><p>Yes, it checks up to five of your own scripts using the header, the comment and the .map address, as described above. It can still miss maps hosted on another domain or not linked from those scripts, so check yourself too.</p></details></div>
 <div class="cta-box"><h2>Check your site for free</h2><p>DeployVet checks your live site from the outside, like a stranger would. You get a score out of 100 and the most important finding with a fix.</p><p>The <b>free check is $0</b> and shows one issue with its fix. <b>DeployVet Pro is $29/mo</b> for every issue and fix, up to 5 sites, checked weekly. One-time options: a <b>$7 Scan</b> or a <b>$10 Fix it pack</b> with 30 days of re-checks. For paid plans you pay first, then the scan runs.</p><p><a href="/#check" class="btn">Run the free check</a></p></div><p class="note">DeployVet is an outside-in check, not an audit, a penetration test or a certification. It sees only what a stranger can reach from the public internet, and a clean result is not a guarantee. Only check sites you own or have permission to check. See the <a href="/methodology.html">methodology</a> for what is and is not checked.</p>
-<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed: what to do</a></li><li><a href="/guides/is-my-lovable-app-secure.html">Is my Lovable app secure?</a></li><li><a href="/guides/cursor-app-security.html">Security for apps built with Cursor</a></li></ul><p><a href="/guides/">All guides</a></p>
+<h2>More guides</h2><ul><li><a href="/guides/leaked-api-keys-in-frontend.html">Leaked API keys in your frontend</a></li><li><a href="/guides/supabase-service-role-key-exposed.html">Supabase service_role key exposed: what to do</a></li><li><a href="/guides/is-my-lovable-app-secure.html">Can strangers read your website database?</a></li><li><a href="/guides/cursor-app-security.html">Keys, logins and access on a business site</a></li></ul><p><a href="/guides/">All guides</a></p>
 </div></section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security and bug checks. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
+    <div class="foot-id"><img src="/assets/logo-light.svg" alt="DeployVet" width="156" height="40"><p class="small">Outside-in website security checks for businesses. DeployVet is not a penetration test, an audit or a certification, and a clean result is not a guarantee.</p><p class="small"><a href="mailto:support@deployvet.com">support@deployvet.com</a></p></div>
     <nav class="foot-nav" aria-label="Footer">
       <div><h4>Product</h4><ul><li><a href="/#check">Free check</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/how-it-works.html">How it works</a></li><li><a href="/sample-report.html">Sample report</a></li><li><a href="/launch-pack.html">Launch Pack</a></li><li><a href="/badge.html">Get a badge</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/methodology.html">Methodology</a></li><li><a href="/how-we-grade.html">How we grade</a></li><li><a href="/guides/">Guides</a></li><li><a href="/scoreboard.html">Public scores</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/fixes.html">Flat-price fixes</a></li></ul></div>

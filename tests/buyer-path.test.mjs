@@ -1,4 +1,4 @@
-// Buyer path: free check for your own AI-built app, then one $60 "we fix it" offer.
+// Buyer path: free check for a business website, then one $60 "we fix it" offer.
 // A/B stays calm. The $7 list is a quiet secondary link only when something was found.
 // Run: node --test tests/buyer-path.test.mjs
 import { test } from "node:test";
@@ -80,22 +80,24 @@ async function boot(scan, opts) {
   return { window, doc, calls };
 }
 
-test("homepage speaks to someone checking their own AI-built app and leads with the $60 fix", () => {
+test("homepage speaks to a business owner and leads with the $60 fix", () => {
   const home = read("index.html");
   const main = sliceBetween(home, "<main>", "<footer");
-  assert.match(main, /Is your AI-built app leaking\?/);
+  assert.match(main, /Is your business website leaking\?/);
   assert.match(main, /Paste your link/);
   assert.match(main, /Free 10-second check/);
   assert.match(main, /Check it free/);
-  assert.match(main, /Lovable|Bolt|Vercel|Netlify/);
-  assert.doesNotMatch(main, /client sites/i);
+  assert.match(main, /business/i);
+  assert.doesNotMatch(main.replace(/href="[^"]+"/g, ""), /Lovable|Bolt|Replit|Cursor|vibe/i);
   assert.match(main, /\$60/);
   assert.match(main, /48 hours/);
   assert.doesNotMatch(main, /\$7|\$10|\$29|\$39/);
   assert.match(main, /id="live-checks"/);
   assert.doesNotMatch(main, /more than 600|\b686\b/);
-  assert.ok(main.indexOf('id="check"') < main.indexOf('class="shot"'), "check form should come before the example");
+  assert.ok(main.indexOf('id="check"') < main.indexOf('class="report"'), "check form should come before the example");
   assert.match(home, /id="b-email-hint"/);
+  assert.match(home, /WordPress/);
+  assert.doesNotMatch(home.replace(/href="[^"]+"/g, ""), /Lovable|Bolt|Replit|Cursor|\bv0\b/);
 });
 
 test("live check count comes from the leaderboard total and stays hidden without it", async () => {
@@ -229,9 +231,10 @@ test("pricing still lists the older products and how-it-works leads with the $60
   assert.match(how, /invite/i);
   assert.match(read("thanks.html"), /id="fix-box"/);
   assert.match(read("thanks.html"), /name="access"/);
-  assert.match(read("thanks.html"), /Lovable/);
-  assert.match(read("thanks.html"), /Netlify/);
-  assert.match(read("thanks.html"), /Replit/);
+  assert.match(read("thanks.html"), /WordPress/);
+  assert.match(read("thanks.html"), /Shopify/);
+  assert.match(read("thanks.html"), /Webflow/);
+  assert.doesNotMatch(read("thanks.html"), /Lovable|Bolt|Replit|Cursor/);
 });
 
 test("homepage, sitemap, and llms.txt list every published guide", () => {
@@ -245,7 +248,8 @@ test("homepage, sitemap, and llms.txt list every published guide", () => {
   assert.match(llms, /\$60/);
   assert.match(llms, /48 hours/);
   assert.match(llms, /Check it free/);
-  for (const name of ["Lovable", "Bolt", "Replit", "Cursor"]) assert.match(llms, new RegExp(name));
+  assert.match(llms, /business/i);
+  assert.doesNotMatch(llms.replace(/https?:\/\/\S+/g, ""), /Lovable|Bolt|Replit|Cursor|vibe/i);
   for (const href of hrefs) {
     const abs = "https://deployvet.com" + href;
     assert.ok(home.includes(href), "homepage missing " + href);
