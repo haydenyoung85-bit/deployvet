@@ -98,6 +98,8 @@ test("homepage speaks to a business owner and leads with the $60 fix", () => {
   assert.match(home, /id="b-email-hint"/);
   assert.match(home, /WordPress/);
   assert.doesNotMatch(home.replace(/href="[^"]+"/g, ""), /Lovable|Bolt|Replit|Cursor|\bv0\b/);
+  assert.match(home, /<a href="https:\/\/theaitoolsdir\.com\/product\/deployvet\?ref=badge" rel="dofollow"><img src="https:\/\/theaitoolsdir\.com\/badge\/deployvet\.svg" alt="Featured on TheAIToolsDir" width="182" height="46"><\/a>/);
+  assert.equal(home.includes("theaitoolsdir.com/badge/deployvet.svg"), true);
 });
 
 test("live check count comes from the leaderboard total and stays hidden without it", async () => {
