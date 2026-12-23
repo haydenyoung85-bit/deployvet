@@ -100,6 +100,11 @@ test("homepage speaks to a business owner and leads with the $60 fix", () => {
   assert.doesNotMatch(home.replace(/href="[^"]+"/g, ""), /Lovable|Bolt|Replit|Cursor|\bv0\b/);
   assert.match(home, /<a href="https:\/\/theaitoolsdir\.com\/product\/deployvet\?ref=badge" rel="dofollow"><img src="https:\/\/theaitoolsdir\.com\/badge\/deployvet\.svg" alt="Featured on TheAIToolsDir" width="182" height="46"><\/a>/);
   assert.equal(home.includes("theaitoolsdir.com/badge/deployvet.svg"), true);
+  assert.match(home, /<a href="https:\/\/shipscroll\.com\/products\/deployvet" target="_blank" rel="noopener">\s*<img src="https:\/\/shipscroll\.com\/badge\/deployvet\?theme=light" alt="DeployVet on ShipScroll" width="250" height="54" \/>\s*<\/a>/);
+  const footer = home.slice(home.indexOf("<footer"));
+  assert.equal(footer.includes('href="https://shipscroll.com/products/deployvet"'), true);
+  assert.equal(footer.includes('src="https://shipscroll.com/badge/deployvet?theme=light"'), true);
+  assert.ok(footer.indexOf("shipscroll.com/products/deployvet") < footer.indexOf("<details"), "ShipScroll badge should be visible in the footer HTML, not inside the collapsed directory list");
 });
 
 test("live check count comes from the leaderboard total and stays hidden without it", async () => {
