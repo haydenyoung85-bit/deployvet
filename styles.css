@@ -352,6 +352,9 @@ dialog.roast::backdrop{background:var(--bg2)}
 .foot details.listed .lbadges,.foot details.listed .lbadges6{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .foot details.listed img{display:block;height:28px;width:auto;max-width:160px;background:none;border:0;padding:0}
 .foot details.listed a{text-decoration:none}
+.foot .shipscroll-badge{margin:16px auto 0}
+.foot .shipscroll-badge a{display:inline-block;line-height:0;text-decoration:none}
+.foot .shipscroll-badge img{display:block;width:250px;max-width:100%;height:auto;background:none;border:0;padding:0}
 
 /* checkout dialog: compact, email first */
 .b-more{margin:2px 0}.b-more summary{cursor:pointer;font-weight:600;padding:6px 0}
