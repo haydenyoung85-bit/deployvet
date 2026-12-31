@@ -1,0 +1,20 @@
+/* Product page: Security & Bug Check for Your AI-Built App */
+.pp .pp-grid{display:grid;grid-template-columns:1fr;gap:24px;padding-top:32px;padding-bottom:36px;align-items:start}
+.pp .pp-price{margin:14px 0 10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;color:#c5ced8}
+.pp .pp-amt{font:700 2.4rem/1 var(--head);color:#fff;letter-spacing:-.03em}
+.pp .pp-cta{margin:18px 0 8px}
+.pp .pp-fine{color:#c5ced8;font-size:.92rem}
+.pp .pp-buy{background:#fff;color:var(--ink);border-radius:10px;padding:20px;border:1px solid var(--rule)}
+.pp .pp-buy h2{font-size:1.3rem;margin-bottom:.3em}
+.pp .pp-buy label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
+.pp .pp-buy label .opt{font-weight:400;color:var(--muted)}
+.pp .pp-buy input[type=email],.pp .pp-buy input[type=text]{display:block;width:100%;font:400 16px var(--body);border:1px solid #9aa8ba;border-radius:6px;padding:.6em .75em;min-height:46px;background:#fff;color:var(--ink)}
+.pp .pp-buy label.pp-ok{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:14px 0}
+.pp .pp-buy .pp-ok input{width:22px;height:22px;flex:none;margin:2px 0 0}
+.pp .pp-submit{width:100%;margin-top:6px}
+.pp .pp-buy .small{margin-top:12px}
+.pp .pp-list,.pp .pp-steps{padding-left:1.2em;max-width:760px}
+.pp .pp-list li,.pp .pp-steps li{margin:.45em 0}
+.pp .sec h3{margin-top:1.2em}
+.pp h1{font-size:clamp(1.9rem,5.2vw,3rem)}
+@media(min-width:860px){.pp .pp-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;padding-top:48px;padding-bottom:52px}}
