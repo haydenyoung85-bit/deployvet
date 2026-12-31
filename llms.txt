@@ -51,6 +51,10 @@ The pricing page still sells these in addition to the free check and the $60 fix
 
 The [fixes page](https://deployvet.com/fixes.html) says the usual offer on the check is still the $60 fix. It also lists larger jobs agreed before any work starts: a $150 quick fix, a $300 standard fix, and a full cleanup quoted from $400.
 
+## Security & Bug Check for Your AI-Built App ($7)
+
+Product page: [https://deployvet.com/security-bug-check/](https://deployvet.com/security-bug-check/). One-time $7.00 USD automated security and bug check (the DeployVet Scan) for one app built with AI or no-code tools. No account needed: enter an email and the app address, then pay on Stripe Checkout. After payment the buyer confirms ownership (one DNS TXT record or meta tag) unless already verified, then the automated check runs and the report link is emailed, usually within a few minutes of verification. Only for apps the buyer owns or has permission to check.
+
 ## Links
 
 - [Home and free check](https://deployvet.com/): paste a link and run the free check
